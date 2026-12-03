@@ -1,7 +1,0 @@
-id,sequence_id,nom,pdf_url,ordre,notes,seance_id
-cycle-de-vie-f1,cycle-de-vie,Le cycle de vie d’un objet,fiches/cycle-de-vie.pdf,1,,cycle-de-vie-s1
-ecluse-f1,ecluse,OST1d - Principe et fonction technique,fiches/fonctions-techniques.pdf,1,,ecluse-s2
-evolution-f1,evolution,L’évolution des objets techniques,fiches/evolution-des-objets.pdf,1,,evolution-s2
-portail-f1,portail,La chaîne d’information,fiches/chaine-information.pdf,1,,portail-s2
-robot-f1,robot,Algorithme et conditions,fiches/algorithme.pdf,1,,robot-s1
-presentation-f1,presentation,Concevoir une présentation numérique,fiches/presentation-numerique.pdf,1,,

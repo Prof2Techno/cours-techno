@@ -1,7 +1,0 @@
-id,niveau,titre,description,couleur,statut,ordre,date_debut,date_fin,visible,notes
-cycle-de-vie,5e,Le cycle de vie d’un objet,"Du choix des matériaux à la fin de vie, suis le parcours d’un objet du quotidien.",#10B981,,1,2026-09-07,2026-11-27,oui,
-ecluse,5e,Comment fonctionne une écluse ?,Observe une écluse pour relier les besoins de navigation aux solutions techniques.,#10B981,,2,2026-11-30,2026-12-18,oui,
-evolution,4e,Pourquoi les objets évoluent-ils ?,Compare plusieurs générations d’objets et enquête sur les choix des concepteurs.,#0EA5E9,passe,1,,,oui,
-portail,4e,Le portail automatique,Découvre comment un système capte une information et commande un mouvement.,#0EA5E9,en_cours,2,,,oui,
-robot,3e,Le défi du robot suiveur de ligne,Écris les règles de déplacement d’un robot et mets ta solution à l’épreuve.,#c2622d,a_venir,1,,,oui,
-presentation,3e,Mon stage en 180 secondes,Prépare un support numérique pour présenter une expérience professionnelle à ta classe.,#c2622d,,2,2027-01-04,2027-01-29,oui,
