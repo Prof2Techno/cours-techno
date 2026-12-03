@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.sites-runtime/
+.cache/
+.pnpm/
+.pnpm-store/
+*.log

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f1">
+<meta name="description" content="La FAQ informatique des élèves du cycle 4. Trouve de l’aide pour Firefox, ta connexion et tes fiches de technologie.">
+<title>Déclic — Centre d’aide informatique</title>
+<style>
+:root{font-family:"DM Sans","Segoe UI",Arial,sans-serif;color:#242b27;background:#f8f9f5;--ink:#242b27;--muted:#5b645c;--line:#d8dcd2;--lime:#c8f17e;--mono:"IBM Plex Mono",Consolas,"Courier New",monospace;--side:240px}
+*{box-sizing:border-box}body{margin:0}button,input,summary{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:none}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #506bba;outline-offset:3px}button{-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}.skip{position:fixed;top:-100px;left:8px;background:#fff;padding:12px;z-index:10}.skip:focus{top:4px}.ico{width:22px;height:22px;display:inline-block;vertical-align:middle;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}.symbols{position:absolute;width:0;height:0;overflow:hidden}.side{background:#fafbf7;position:fixed;left:0;top:0;bottom:0;width:var(--side);border-right:1px solid #cdd2c7;display:flex;flex-direction:column;padding:30px 17px 20px;z-index:4}.brand{display:flex;align-items:center;gap:12px;padding:0 10px;text-decoration:none;width:fit-content}.brand-icon{width:43px;height:43px;display:grid;place-items:center;border:1.8px solid #293126;border-radius:10px;background:var(--lime);box-shadow:2px 2px 0 #293126}.brand-icon svg{width:29px;height:29px;fill:#293126}.wordmark{font-size:2rem;letter-spacing:-2px;line-height:1;font-weight:790}.wordmark span{color:#5e8635}.brand-sub{font-size:.8rem;color:var(--muted);margin:5px 0 0 1px;letter-spacing:.2px}.nav{margin-top:52px}.eyebrow{font:600 .76rem/1.3 var(--mono);letter-spacing:1.4px;text-transform:uppercase}.nav-label{margin:0 12px 11px;color:#677064}.nav-list{display:grid;gap:6px}.nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;padding:12px 12px;border-radius:7px;font-size:.96rem;line-height:21px;font-weight:550}.nav-btn .ico{width:18px;height:18px}.nav-btn:hover{background:#edf0e7}.nav-btn[aria-pressed=true]{background:#e5f4c9;border-color:#b6cb95;color:#2e4027}.nav-all{margin-bottom:30px}.nav-all .nav-btn{font-weight:650}.nav-count{margin-left:auto;border:1px solid #bad195;padding:0 6px;line-height:18px;font:500 .77rem/18px var(--mono);background:#fafdf4;border-radius:4px}.side-bottom{margin-top:auto;padding:24px 4px 0}.memo{padding:17px 15px 15px;border-radius:9px;border:1px solid #d6dccb;background:#f1f5e9}.memo .eyebrow{display:flex;align-items:center;gap:8px;font-size:.71rem;color:#49543f;letter-spacing:1px}.memo .ico{height:18px;width:18px}.memo p{font-size:.91rem;line-height:1.55;margin:10px 0 0}.subject{display:flex;align-items:center;gap:8px;color:var(--muted);margin:21px 4px 0;font:500 .77rem var(--mono)}.subject .ico{height:16px;width:16px}.shell{margin-left:var(--side);min-height:100vh}.topbar{background:#fafbf8;border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(24px,3.45vw,58px);gap:15px}.crumbs,.cycle{display:flex;align-items:center}.crumbs{gap:12px;color:#657064;font-size:.875rem}.crumbs .ico{height:17px;width:17px}.crumbs .slash{color:#91998d}.crumbs strong{font-weight:600;color:#374035}.cycle{gap:7px;font:600 .75rem/1 var(--mono);letter-spacing:.65px;text-transform:uppercase;border:1px solid #cbd0c4;padding:7px 10px;border-radius:5px;background:#f4f6ed;white-space:nowrap}.cycle .ico{width:16px;height:16px}.menu{display:none}.content{max-width:1390px;margin:0 auto;padding:32px clamp(24px,3.45vw,58px) 22px}.hero{position:relative;isolation:isolate;overflow:hidden;background-color:#e6f4ca;background-image:linear-gradient(90deg,rgba(124,161,73,.12) 1px,transparent 1px),linear-gradient(rgba(124,161,73,.12) 1px,transparent 1px);background-size:23px 23px;border:1px solid #93a478;border-radius:13px;padding:28px 32px 30px;display:flex;align-items:center;min-height:266px}.hero-copy{position:relative;z-index:1;width:64%;max-width:665px}.hero-label{display:inline-flex;align-items:center;gap:7px;font:650 .73rem var(--mono);letter-spacing:1px;color:#384335;text-transform:uppercase}.hero-label .ico{width:17px;height:17px}.hero h1{font-size:clamp(2.25rem,3.6vw,3.65rem);line-height:1.04;letter-spacing:-.061em;font-weight:740;margin:13px 0 10px;color:#202a22;text-wrap:balance}.hero p{font-size:1rem;line-height:1.5;color:#454f40;margin:0;max-width:530px}.search{display:flex;gap:11px;align-items:center;padding:0 12px 0 15px;margin-top:23px;height:49px;max-width:530px;background:#fff;border:1.4px solid #525d49;border-radius:7px;box-shadow:2px 3px 0 rgba(54,70,35,.17)}.search:focus-within{outline:2px solid #6c805b;outline-offset:2px}.search input{font-size:.97rem;min-width:0;flex:1;border:0;background:none;outline:0;height:100%;width:100%}.search input::placeholder{color:#71776f}.search input::-webkit-search-cancel-button{display:none}.search .ico{width:19px;height:19px}.key{border:1px solid #d1d6cb;background:#f7f8f4;border-radius:4px;font:400 .8rem var(--mono);padding:2px 7px;color:#71766b}.clear{display:grid;place-items:center;border:0;width:30px;height:32px;border-radius:3px}.clear:hover{background:#eff3e9}.hero-art{position:absolute;right:1.2%;top:50%;width:34%;max-width:380px;transform:translateY(-50%);image-rendering:pixelated}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:30px 0 15px}.section-title{margin:0;line-height:1.2;font-size:clamp(1.4rem,2.2vw,1.92rem);letter-spacing:-.055em;font-weight:710}.result-count{font:500 .78rem var(--mono);color:#535d50;white-space:nowrap;padding:5px 8px;border:1px solid #d5dacd;background:#edf0e6;border-radius:5px}.list{display:grid;gap:11px}.question{background:#fff;border:1px solid #cfd5c9;border-radius:10px;overflow:clip}.question:hover{border-color:#98a38f}.question[open]{border-color:#8c9a7d}.question summary{display:flex;align-items:center;gap:16px;list-style:none;padding:17px 19px;min-height:88px}.question summary::-webkit-details-marker{display:none}.question summary:focus-visible{outline-offset:-4px}.tile{width:51px;height:51px;border:1px solid var(--edge);border-radius:9px;display:grid;place-items:center;background:var(--tint);flex:none}.tile .ico{width:29px;height:29px;stroke-width:1.65}.green{--tint:#e1f2c9;--edge:#c1d7a8;--tag:#4d6542}.purple{--tint:#e9e4f8;--edge:#cfc5e4;--tag:#6c5587}.peach{--tint:#fae6d6;--edge:#e4cbb7;--tag:#8c5e40}.blue{--tint:#dcebf8;--edge:#bbd0e4;--tag:#4b6781}.question-text{display:grid;gap:6px;flex:1}.category{font:650 .71rem/1.1 var(--mono);letter-spacing:1.18px;color:var(--tag);text-transform:uppercase}.question-title{font-weight:650;font-size:1.135rem;line-height:1.32;letter-spacing:-.028em}.toggle{width:31px;height:31px;border:1px solid #d4d9ce;background:#f8f9f5;display:grid;place-items:center;flex:none;border-radius:50%}.toggle .ico{width:16px;height:16px;stroke-width:1.7;transition:transform .15s}.question[open] .toggle{background:#eaf3dc}.question[open] .toggle .ico{transform:rotate(180deg)}.answer{border-top:1px solid #e6e9e1;margin:0 20px;padding:16px 0 18px 67px;line-height:1.6;font-size:1rem}.answer p{margin:0 0 12px}.answer p:last-child{margin:0}.answer ol{margin:0;padding-left:1.55em}.answer li{padding-left:3px;margin:0 0 7px}.answer li::marker{color:#506247;font-weight:700}.answer strong{font-weight:650}.hint{border-left:3px solid #a5ca71;background:#f5f8ef;padding:10px 13px;border-radius:0 5px 5px 0;margin-top:13px!important}.answer a{text-underline-offset:3px}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed #c8cfc1;margin-top:24px;padding:16px 0 0;font-size:.8rem;color:#667060}.footer span{display:flex;gap:7px;align-items:center}.footer .ico{width:16px;height:16px}.footer .tech{font-family:var(--mono);font-size:.74rem}.empty{border:1px dashed #bdc7b4;text-align:center;padding:26px 12px;border-radius:9px;background:#fff}.empty h3{margin:8px 0;font-size:1.2rem}.empty p{margin:5px 0 14px}.reset{border:1px solid #9cae86;border-radius:6px;background:#e5f4cb;padding:8px 13px;font-weight:600}.veil{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1500px){:root{--side:260px}.hero{min-height:290px}.question summary{min-height:93px}}
+@media(max-width:1150px){:root{--side:214px}.side{padding-left:13px;padding-right:13px}.nav-btn{gap:9px;font-size:.9rem}.hero{padding:25px}.content{padding-top:25px}.hero-copy{width:64%}.question summary{min-height:81px;padding:14px 17px}}
+@media(max-width:860px){:root{--side:190px}.wordmark{font-size:1.8rem}.brand{gap:9px;padding:0 4px}.nav-btn{padding:10px 7px;font-size:.855rem}.nav-count{padding:0 4px}.topbar{min-height:58px}.hero{min-height:247px;padding:23px}.hero-art{right:0;width:34%}.hero p{font-size:.94rem}.search{margin-top:16px}.question-title{font-size:1.03rem}.question summary{gap:12px}.section-head{margin-top:24px}.answer{padding-left:0}.side-bottom{padding-left:0;padding-right:0}}
+@media(max-width:700px){.shell{margin-left:0}.side{width:252px;transform:translateX(-101%);visibility:hidden}.side.show{transform:none;visibility:visible}.side.show~.veil{display:block;position:fixed;border:0;inset:0;background:#17221966;z-index:3}.menu{display:grid;place-items:center;border:1px solid #c7cfc0;border-radius:5px;padding:5px;background:#f6f8f2}.menu .ico{width:19px;height:19px}.topbar{padding:10px 18px;min-height:54px}.crumbs{gap:9px}.crumbs>.ico,.crumbs .space,.crumbs .slash{display:none}.content{padding:18px 16px}.hero{padding:22px 19px 20px;min-height:226px;align-items:stretch;display:block}.hero-copy{width:auto;max-width:none}.hero h1,.hero p{max-width:66%}.hero h1{font-size:clamp(2rem,6.7vw,2.65rem);line-height:1.02;margin:13px 0 8px}.hero p{line-height:1.35}.hero-label{font-size:.68rem}.hero-art{width:33%;top:42%;right:1.8%}.search{margin-top:20px;max-width:none;height:45px}.key{display:none}.section-head{margin:24px 0 12px}.section-title{font-size:1.45rem}.result-count{font-size:.7rem}.question summary{padding:14px 12px;gap:11px;min-height:81px}.tile{width:43px;height:43px;border-radius:7px}.tile .ico{width:24px;height:24px}.question-text{gap:5px}.category{font-size:.65rem}.toggle{width:26px;height:26px}.footer{flex-wrap:wrap;line-height:1.5}.side .nav-btn{font-size:1rem;padding:12px}.nav{margin-top:37px}.side{overflow-y:auto}.side-bottom{padding-top:28px}.side .menu-close{display:grid}}
+@media(min-width:701px){.menu-close{display:none!important}}
+.menu-close{position:absolute;right:8px;top:8px;border:0;border-radius:4px;place-items:center;padding:5px}.menu-close .ico{width:17px;height:17px}
+@media(max-width:420px){.content{padding:14px 12px}.hero{padding:19px 15px}.hero p{max-width:67%;font-size:.9rem}.hero-art{top:38%;width:33%}.hero h1{font-size:1.97rem}.question-title{font-size:1rem}.footer .tech{display:none}.hero-label{font-size:.64rem}.question summary{gap:9px}.tile{width:38px;height:40px}.section-title{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m10 8.5 5 3.5-5 3.5z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2.5 8 3.3v5.9c0 4.4-3.4 7.8-8 10-4.6-2.2-8-5.6-8-10V5.8z"/><path d="M12 8v5m0 3h.01"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5.5 12a11 11 0 0 1 13 0M9 15.6a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 9V5.8a1.8 1.8 0 0 1 1.8-1.8h5.2l2.4 2.6h7.4a1.7 1.7 0 0 1 1.7 1.7v1.3M3 19.5l-1-8.3a1.5 1.5 0 0 1 1.5-1.7h17a1.5 1.5 0 0 1 1.5 1.7l-1.4 8.3z"/></symbol>
+<symbol id="lamp" viewBox="0 0 24 24"><path d="M8.5 16.7c0-3.3-3-3.9-3-7.4a6.5 6.5 0 0 1 13 0c0 3.5-3 4.1-3 7.4zM9 19.5h6M10.5 22h3"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.7"/><path d="m15.3 15.3 5.3 5.3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8L5 21v-3.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.5h6"/></symbol>
+</defs></svg>
+<a class="skip" href="#faq">Aller aux questions</a>
+<aside class="side" id="side" aria-label="Navigation principale">
+<button class="menu-close" aria-label="Fermer le menu"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button>
+<a class="brand" href="#accueil" aria-label="Déclic, accueil"><span class="brand-icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 3h18v2h2v14h-2v2h-7v2h4v2H7v-2h4v-2H4v-2H2V5h2zm1 3v11h16V6z"/><path d="M8 8h2v3H8zm8 0h2v3h-2zm-7 4h2v1h4v-1h2v2h-2v1h-4v-1H9z"/></svg></span><div><div class="wordmark">Déclic<span>.</span></div><div class="brand-sub">Assistance collège</div></div></a>
+<nav class="nav"><p class="eyebrow nav-label">Centre d’aide</p><div class="nav-all"><button class="nav-btn" data-filter="all" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg>Toutes les questions <span class="nav-count">4</span></button></div>
+<p class="eyebrow nav-label">Par thème</p><div class="nav-list">
+<button class="nav-btn" data-filter="navigation" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#globe"/></svg>Navigation</button>
+<button class="nav-btn" data-filter="connexion" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#wifi"/></svg>Connexion</button>
+<button class="nav-btn" data-filter="fichiers" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#folder"/></svg>Fichiers</button></div></nav>
+<div class="side-bottom"><div class="memo"><div class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#lamp"/></svg>À retenir</div><p>Au collège, utilise toujours <strong>Firefox</strong> pour naviguer sur Internet.</p></div><div class="subject"><svg class="ico" aria-hidden="true"><use href="#terminal"/></svg>Technologie ME</div></div></aside>
+<button class="veil" aria-label="Fermer la navigation" tabindex="-1"></button>
+<div class="shell" id="accueil"><header class="topbar"><div class="crumbs"><button class="menu" aria-label="Ouvrir le menu" aria-controls="side" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#menu"/></svg></button><svg class="ico" aria-hidden="true"><use href="#monitor"/></svg><span class="space">Espace élève</span><span class="slash" aria-hidden="true">/</span><strong>Centre d’aide</strong></div><span class="cycle"><svg class="ico" aria-hidden="true"><use href="#cap"/></svg>Cycle 4</span></header>
+<main class="content"><section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="hero-label"><svg class="ico" aria-hidden="true"><use href="#terminal"/></svg>FAQ informatique</div><h1 id="hero-title">Un souci informatique&nbsp;?</h1><p>Trouve la solution et suis les étapes sur ton ordinateur.</p><div class="search" role="search"><svg class="ico" aria-hidden="true"><use href="#search-icon"/></svg><input id="search" type="search" aria-label="Rechercher un problème" placeholder="Rechercher un problème…" autocomplete="off"><kbd class="key" aria-hidden="true">/</kbd><button class="clear" aria-label="Effacer la recherche" hidden><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div></div>
+<canvas class="hero-art" width="172" height="114" aria-hidden="true"></canvas></section>
+<section id="faq" aria-labelledby="questions-title" tabindex="-1"><div class="section-head"><h2 class="section-title" id="questions-title">Questions fréquentes</h2><span class="result-count" role="status" aria-live="polite">4 questions</span></div><div class="list">
+<details class="question green" data-theme="navigation" data-keywords="navigateur internet mozilla edge firefox démarrer logiciel navigateur par défaut web">
+<summary><span class="tile"><svg class="ico" aria-hidden="true"><use href="#globe"/></svg></span><span class="question-text"><span class="category">Navigation</span><span class="question-title">Quel navigateur utiliser au collège&nbsp;?</span></span><span class="toggle"><svg class="ico" aria-hidden="true"><use href="#down"/></svg></span></summary>
+<div class="answer"><p>Au collège, utilise uniquement <strong>Mozilla Firefox</strong>. N’utilise jamais Microsoft Edge.</p><ol><li>Regarde la <strong>barre des tâches</strong>, en bas de l’écran. Cherche l’icône orange et violette de Firefox.</li><li>Clique sur <strong>Firefox</strong>. Si son icône est absente, ouvre le menu <strong>Démarrer</strong>, tape <strong>Firefox</strong> et ouvre l’application.</li></ol></div></details>
+<details class="question purple" data-theme="navigation" data-keywords="vidéo videos ressource ressources lien film lecture écran noir ne marche pas bloquée bloqué navigateur internet edge ouvrir charger">
+<summary><span class="tile"><svg class="ico" aria-hidden="true"><use href="#video"/></svg></span><span class="question-text"><span class="category">Navigation</span><span class="question-title">Ma vidéo ou ma ressource ne s’ouvre pas</span></span><span class="toggle"><svg class="ico" aria-hidden="true"><use href="#down"/></svg></span></summary>
+<div class="answer"><p>Le lien s’est peut-être ouvert dans <strong>Microsoft Edge</strong>. Essaie de l’ouvrir dans Firefox.</p><ol><li>Dans la fenêtre de la ressource, clique dans la <strong>barre d’adresse</strong> et copie le lien avec <strong>Ctrl + C</strong>.</li><li>Dans la <strong>barre des tâches</strong>, en bas de l’écran, clique sur <strong>Firefox</strong>. Tu peux aussi le rechercher dans le menu Démarrer.</li><li>Colle le lien dans la barre d’adresse de Firefox avec <strong>Ctrl + V</strong>, puis appuie sur <strong>Entrée</strong>.</li></ol></div></details>
+<details class="question peach" data-theme="connexion" data-keywords="erreur sécurité sécurisé sécurisée connexion réseau panne internet proxy certificat echec firefox détection automatique">
+<summary><span class="tile"><svg class="ico" aria-hidden="true"><use href="#shield"/></svg></span><span class="question-text"><span class="category">Connexion</span><span class="question-title">Firefox affiche « Échec de la connexion sécurisée »</span></span><span class="toggle"><svg class="ico" aria-hidden="true"><use href="#down"/></svg></span></summary>
+<div class="answer"><p>Sur le réseau du collège, vérifie que Firefox détecte automatiquement le proxy.</p><ol><li>Dans Firefox, ouvre le <strong>menu ☰</strong> en haut à droite, puis <strong>Paramètres</strong>.</li><li>Ouvre <strong>Vie privée et sécurité</strong>. En bas de la page, ouvre <strong>Paramètres avancés</strong>, puis <strong>Paramètres de proxy</strong> et <strong>Configurer le proxy</strong>.</li><li>Coche <strong>Détection automatique des paramètres de proxy pour ce réseau</strong>, puis clique sur <strong>OK</strong>.</li><li>Reviens à la page en erreur et appuie sur <strong>F5</strong> pour la recharger.</li></ol><p class="hint">Les menus sont différents sur ton poste&nbsp;? Dans <strong>Paramètres</strong>, ouvre <strong>Général</strong>, puis <strong>Paramètres réseau</strong> et le bouton <strong>Paramètres…</strong> pour retrouver le même réglage. <a href="https://support.mozilla.org/fr/kb/parametres-connexion-firefox" target="_blank" rel="noopener noreferrer">Aide de Mozilla</a></p></div></details>
+<details class="question blue" data-theme="fichiers" data-keywords="fichier fichiers activités fiches dossier document papier séquences retrouver classe cours explorateur feuille élève travail commun informatique">
+<summary><span class="tile"><svg class="ico" aria-hidden="true"><use href="#folder"/></svg></span><span class="question-text"><span class="category">Fichiers</span><span class="question-title">Où trouver ma fiche d’activité&nbsp;?</span></span><span class="toggle"><svg class="ico" aria-hidden="true"><use href="#down"/></svg></span></summary>
+<div class="answer"><ol><li>Ouvre l’<strong>Explorateur de fichiers</strong> en cliquant sur le dossier jaune de la barre des tâches.</li><li>Clique sur <strong>Ce PC</strong>, puis ouvre successivement <strong>commun</strong>, <strong>travail</strong> et <strong>Technologie ME</strong>.</li><li>Ouvre le dossier de <strong>ta classe</strong>. Choisis la séquence et l’activité indiquées sur ta fiche.</li></ol><p class="hint"><strong>Regarde en haut de ta fiche papier.</strong> Tu y trouveras la séquence et l’activité à chercher.</p></div></details>
+</div><div class="empty" hidden><svg class="ico" aria-hidden="true"><use href="#search-icon"/></svg><h3>Aucune question trouvée</h3><p>Essaie un mot comme « vidéo », « proxy » ou « fiche ».</p><button class="reset">Voir toutes les questions</button></div></section>
+<footer class="footer"><span><svg class="ico" aria-hidden="true"><use href="#chat"/></svg>Ton problème persiste&nbsp;? Parle-en à ton professeur.</span><span class="tech">Déclic · Cycle 4</span></footer></main></div>
+<script>
+'use strict';
+const search = document.querySelector('#search');
+const cards = [...document.querySelectorAll('.question')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const clearButton = document.querySelector('.clear');
+const side = document.querySelector('#side');
+const menu = document.querySelector('.menu');
+const shell = document.querySelector('.shell');
+const narrow = window.matchMedia('(max-width: 700px)');
+let theme = 'all';
+function normalize(text) { return text.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+const ignored = new Set('a au aux ce ces cette comment c d de des du en est et il j je l la le les ma me mes mon n ne ou pas pour que quel quelle s se sur trouver un une'.split(' '));
+const index = cards.map(card => normalize(card.textContent + ' ' + card.dataset.keywords));
+function render() {
+  const query = normalize(search.value);
+  const words = query.split(' ').filter(w => w && !ignored.has(w));
+  const terms = words.length ? words : query ? [query] : [];
+  let count = 0;
+  cards.forEach((card, i) => {
+    const visible = (theme === 'all' || card.dataset.theme === theme) && terms.every(w => index[i].includes(w));
+    card.hidden = !visible;
+    if (visible) count++; else card.open = false;
+  });
+  document.querySelector('.empty').hidden = count > 0;
+  document.querySelector('.result-count').textContent = count + (count > 1 ? ' questions' : ' question');
+  document.querySelector('#questions-title').textContent = query ? 'Résultats de recherche' : theme === 'all' ? 'Questions fréquentes' : filters.find(b => b.dataset.filter === theme).textContent.trim();
+  clearButton.hidden = !search.value;
+  document.querySelector('.key').hidden = !!search.value;
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === theme)));
+}
+function closeMenu(focus = true) {
+  const wasOpen = side.classList.contains('show');
+  side.classList.remove('show'); menu.setAttribute('aria-expanded','false');
+  shell.inert = false;
+  if (wasOpen && focus && narrow.matches) menu.focus();
+}
+function selectTheme(next) {
+  theme = next; search.value = ''; cards.forEach(c => c.open = false); render(); closeMenu();
+}
+filters.forEach(b => b.addEventListener('click', () => selectTheme(b.dataset.filter)));
+search.addEventListener('input', render);
+clearButton.addEventListener('click', () => { search.value = ''; render(); search.focus(); });
+document.querySelector('.reset').addEventListener('click', () => { selectTheme('all'); search.focus(); });
+document.querySelector('.brand').addEventListener('click', () => {selectTheme('all'); window.scrollTo(0,0);});
+menu.addEventListener('click', () => {side.classList.add('show'); menu.setAttribute('aria-expanded','true'); shell.inert = true; side.querySelector('.menu-close').focus();});
+document.querySelector('.menu-close').addEventListener('click', () => closeMenu());
+document.querySelector('.veil').addEventListener('click', () => closeMenu());
+narrow.addEventListener('change', () => closeMenu(false));
+document.addEventListener('keydown', e => {
+  if (side.classList.contains('show')) {
+    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Tab') {
+      const items = side.querySelectorAll('a,button');
+      if (e.shiftKey && document.activeElement === items[0]) {e.preventDefault(); items[items.length-1].focus();}
+      if (!e.shiftKey && document.activeElement === items[items.length-1]) {e.preventDefault(); items[0].focus();}
+    }
+  } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== search) {
+    e.preventDefault(); search.focus();
+  } else if (e.key === 'Escape' && document.activeElement === search) {
+    search.value = ''; render();
+  }
+});
+</script>
+<script>
+/* Small pixel illustration drawn locally so it also works in the classroom offline. */
+(function drawComputer() {
+  const ctx = document.querySelector('.hero-art').getContext('2d');
+  if (!ctx) return;
+  const ink='#303c30', dark='#53624b', shade='#829377', mid='#acbaa0', base='#d8dfc6', light='#f6f6dd', lime='#b9e77d', glow='#d1f59d';
+  function block(x,y,w,h,color) { ctx.fillStyle=color; ctx.fillRect(x,y,w,h); }
+  function shape(points,color) {
+    // Fill one scanline at a time to keep diagonal edges on the pixel grid.
+    const ys = points.map(p=>p[1]);
+    for (let y=Math.min(...ys);y<Math.max(...ys);y++) {
+      const xs=[];
+      for (let i=0;i<points.length;i++) {
+        const [x1,y1]=points[i], [x2,y2]=points[(i+1)%points.length];
+        if ((y1<=y+.5 && y+.5<y2)||(y2<=y+.5 && y+.5<y1)) xs.push(x1+(y+.5-y1)*(x2-x1)/(y2-y1));
+      }
+      xs.sort((a,b)=>a-b);
+      for(let i=0;i+1<xs.length;i+=2) block(Math.round(xs[i]),y,Math.round(xs[i+1])-Math.round(xs[i]),1,color);
+    }
+  }
+  function plus(x,y,size,color) {block(x+size,y,size,size*3,color);block(x,y+size,size*3,size,color);}
+  function star(x,y,s) {shape([[x,y-s],[x+2,y-2],[x+s,y],[x+2,y+2],[x,y+s],[x-2,y+2],[x-s,y],[x-2,y-2]],ink);}
+  // A dithered desk shadow, in the same grid as the computer.
+  for(let y=82;y<107;y++) for(let x=19;x<156;x++) {
+    if(((x-88)/68)**2+((y-94)/12)**2<1 && (x+2*y)%4===0) block(x,y,1,1,'#99af81');
+  }
+  star(27,28,6);star(144,57,5);plus(135,16,2,'#768c5d');plus(18,61,1,'#6a8258');block(150,38,2,2,'#899b78');
+  // Rear shell, top bevel and ribbed right wall of the vintage monitor.
+  shape([[47,17],[59,10],[112,10],[125,17],[125,65],[117,74],[105,81],[45,81],[42,77],[42,21]],ink);
+  shape([[47,19],[59,12],[111,12],[120,17],[108,21],[47,21]],light);
+  shape([[108,22],[122,17],[122,64],[115,72],[106,77],[106,24]],shade);
+  shape([[112,22],[121,19],[121,62],[117,67],[117,24],[112,26]],mid);
+  for(let i=0;i<6;i++)shape([[112,30+i*4],[119,27+i*4],[119,29+i*4],[112,32+i*4]],dark);
+  shape([[43,22],[47,19],[104,19],[108,22],[108,75],[104,79],[46,79],[43,76]],ink);
+  shape([[45,23],[48,21],[103,21],[106,23],[106,74],[103,77],[47,77],[45,75]],base);
+  block(47,22,55,2,light);block(45,24,2,49,light);block(103,25,2,48,mid);block(48,75,54,2,mid);
+  // Recessed screen with a slightly rounded bezel and bright phosphor.
+  shape([[50,26],[99,26],[102,29],[102,57],[99,61],[50,61],[47,58],[47,29]],shade);
+  shape([[52,28],[97,28],[100,31],[100,57],[98,59],[51,59],[49,57],[49,31]],ink);
+  shape([[53,30],[96,30],[98,32],[98,55],[96,57],[53,57],[51,55],[51,33]],lime);
+  block(54,30,40,2,'#93bd67');block(51,34,2,19,'#9dca70');
+  shape([[54,33],[66,33],[54,42]],glow);shape([[54,44],[68,33],[72,33],[54,47]],glow);
+  block(65,39,3,6,ink);block(82,39,3,6,ink);block(66,47,3,3,ink);block(69,50,12,2,ink);block(81,47,3,3,ink);
+  block(60,46,4,2,'#98bf6f');block(86,46,4,2,'#98bf6f');
+  // Disk slot, miniature maker's badge and indicator.
+  block(50,65,6,6,shade);block(51,66,4,3,light);block(52,67,2,2,ink);
+  block(76,65,22,4,mid);block(77,66,20,2,ink);block(91,68,4,1,dark);
+  block(95,72,3,2,'#77a553');block(62,73,12,1,mid);
+  shape([[49,79],[105,79],[114,74],[114,78],[105,84],[50,84]],ink);
+  block(51,79,51,3,shade);block(52,79,49,1,mid);
+  // Coiled mouse cable and a two-button mouse.
+  const wire=[[115,73,10,2],[124,74,7,2],[130,76,2,5],[126,80,5,2],[123,82,4,2],[122,84,2,4],[124,87,5,2],[128,88,5,2]];
+  wire.forEach(v=>block(...v,dark));
+  shape([[131,85],[137,84],[146,90],[146,94],[139,98],[134,98],[125,92],[125,89]],ink);
+  shape([[131,87],[136,86],[143,90],[143,92],[137,95],[134,95],[127,91],[127,89]],base);
+  shape([[128,90],[135,94],[142,91],[143,92],[137,96],[134,96],[127,92]],shade);
+  block(133,87,2,2,dark);block(135,89,2,1,dark);
+  // Wide stepped keyboard, inset keys and space bar.
+  shape([[37,84],[96,84],[109,94],[109,99],[103,103],[24,103],[22,101],[22,97]],ink);
+  shape([[38,86],[95,86],[106,95],[102,99],[25,99],[25,97]],base);
+  shape([[25,99],[102,99],[106,96],[106,98],[102,101],[25,101]],shade);
+  for(let row=0;row<3;row++){
+    const y=87+row*3, x=39-row*3;
+    for(let k=0;k<10;k++){block(x+k*5,y,4,2,dark);block(x+k*5,y,3,1,light);}
+    block(x+51,y,7,2,dark);block(x+52,y,5,1,light);
+  }
+  block(33,96,6,2,dark);block(41,96,28,2,dark);block(41,96,27,1,light);block(71,96,7,2,dark);block(81,96,6,2,dark);
+  // A small pointer beside the screen.
+  shape([[24,43],[24,56],[27,53],[30,58],[33,56],[30,51],[35,51]],ink);
+  shape([[26,47],[26,52],[28,50],[31,50]],light);
+})();
+</script>
+</body></html>
