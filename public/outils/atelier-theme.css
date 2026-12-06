@@ -1,0 +1,40 @@
+@import url("../polices/dm-sans.css");
+
+:root {
+  color-scheme: dark;
+  --lab-bg: #101015;
+  --lab-surface: #1a1a22;
+  --lab-raised: #24232e;
+  --lab-text: #f5f3fc;
+  --lab-muted: #b7b4c6;
+  --lab-line: #393744;
+  --lab-accent: #c1a8ff;
+  --lab-fill: #c2aaff;
+  --lab-on-fill: #231340;
+  --lab-soft: #332840;
+  --lab-focus: #d3baff;
+  --lab-ok: #76ddba;
+  --lab-danger: #ffa8b2;
+  --lab-font: "DM Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --lab-backdrop: radial-gradient(ellipse at 92% 0%, #211c2b 0, transparent 46rem), var(--lab-bg);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --lab-bg: #f5f4f8;
+  --lab-surface: #fff;
+  --lab-raised: #eeedf3;
+  --lab-text: #211e2c;
+  --lab-muted: #585568;
+  --lab-line: #d9d6e1;
+  --lab-accent: #69419f;
+  --lab-fill: #69419f;
+  --lab-on-fill: #fff;
+  --lab-soft: #ede6f7;
+  --lab-focus: #6a3bac;
+  --lab-ok: #177356;
+  --lab-danger: #ab2d48;
+  --lab-backdrop: radial-gradient(ellipse at 92% 0%, #eee8f5 0, transparent 46rem), var(--lab-bg);
+}
+body { color: var(--lab-text); background: var(--lab-backdrop); font-family: var(--lab-font); }
+:focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 3px; }
+::selection { color: var(--lab-on-fill); background: var(--lab-fill); }

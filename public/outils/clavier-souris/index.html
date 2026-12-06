@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15141b">
+  <meta name="description" content="Un atelier hors ligne pour découvrir le clavier AZERTY, la saisie, le pavé numérique, la souris et les raccourcis.">
+  <title>Clavier et souris · Cours de Techno</title>
+  <script src="../atelier-theme.js"></script>
+  <link rel="stylesheet" href="../atelier-theme.css">
+  <style>
+:root {
+  --bg: var(--lab-bg);
+  --panel: var(--lab-surface);
+  --ink: var(--lab-text);
+  --muted: var(--lab-muted);
+  --line: var(--lab-line);
+  --blue: var(--lab-accent);
+  --tint: var(--lab-soft);
+  --soft: var(--lab-raised);
+  --ok: var(--lab-ok);
+  --ok-bg: color-mix(in srgb, var(--lab-ok) 14%, var(--panel));
+  --bad: var(--lab-danger);
+  --bad-bg: color-mix(in srgb, var(--lab-danger) 14%, var(--panel));
+  --mission-radius: 1.05rem;
+  font-family: var(--lab-font);
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 5.25rem }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--lab-backdrop); font-size: 1rem; line-height: 1.5 }
+button, input, textarea { font: inherit }
+button, a { touch-action: manipulation }
+button { border: 0; cursor: pointer; color: inherit }
+button:disabled { cursor: default }
+a { color: inherit; text-decoration: none }
+:is(button, a, summary, [tabindex], input, textarea):focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 3px }
+input, textarea { min-width: 0 }
+svg { display: block }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { line-height: 1.13; text-wrap: balance }
+.ic { width: 1.17em; height: 1.17em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.wrap { width: min(1110px, calc(100% - clamp(2rem, 7vw, 6rem))); margin-inline: auto }
+.skip { position: fixed; top: -8rem; left: 1rem; z-index: 20; padding: .65rem 1rem; border-radius: .6rem; background: var(--panel) }
+.skip:focus { top: 1rem }
+
+.topbar { position: sticky; top: 0; z-index: 8; border-bottom: 1px solid var(--line); background: var(--bg) }
+.topinner, .brand, .mainnav, .mainnav a, .topright, .header-progress, .btn, .icon-button, .footer, .footer>span, .footer button, .actions, .status, .back, .lesson-meta, .chips, .filterbar, .head-tools { display: flex; align-items: center }
+.topinner { min-height: 3.9rem; gap: clamp(1.2rem, 3.5vw, 3rem) }
+.brand { gap: .65rem; font-size: 1.06rem; font-weight: 720; letter-spacing: -.035em; white-space: nowrap }
+.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid color-mix(in srgb,var(--blue) 40%,var(--line)); border-radius: .65rem; background: var(--tint); color: var(--blue) }
+.brand-mark .ic { width: 1.15rem; height: 1.15rem }
+.mainnav { gap: .25rem }
+.mainnav a { gap: .45rem; min-height: 2.45rem; padding: .48rem .7rem; border-radius: .6rem; color: var(--muted); font-size: .88rem; font-weight: 630 }
+.mainnav a[aria-current], .mainnav a:hover { color: var(--blue); background: var(--tint) }
+.topright { margin-left: auto; gap: .85rem }
+.header-progress { gap: .38rem; white-space: nowrap; color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums }
+.header-progress .ic { fill: color-mix(in srgb,var(--blue) 20%,transparent); stroke: var(--blue) }
+.mini-track, .bar { overflow: hidden; border-radius: 1rem; background: var(--line) }
+.mini-track { width: 2rem; height: .25rem }
+.mini-track i, .bar i { display: block; height: 100%; border-radius: inherit; background: var(--blue); transition: width .2s }
+.icon-button { justify-content: center; height: 2.5rem; width: 2.5rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); color: var(--muted) }
+.icon-button:hover, .secondary:hover { background: var(--tint); color: var(--blue) }
+main { min-height: 65vh; padding: clamp(1rem, 2.4vw, 1.8rem) 0 2.5rem }
+main:focus { outline: none }
+
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: center; overflow: hidden; isolation: isolate; min-height: 14.8rem; border: 1px solid var(--line); border-radius: 1.3rem; background: #17151e; color: #f7f5ff }
+.hero-copy { z-index: 2; padding: clamp(1.4rem, 3.4vw, 2.7rem); padding-right: .4rem }
+.hero h1 { max-width: 16ch; font-size: clamp(2rem,4vw,3.35rem); letter-spacing: -.052em; font-weight: 690; line-height: 1.01 }
+.hero p { max-width: 28rem; margin: .85rem 0 1.2rem; color: #d3ccdd; font-size: clamp(.95rem,1.35vw,1.06rem) }
+.hero-art { position: relative; align-self: stretch; min-width: 0; background: #17151e }
+.hero-art img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center }
+.hero-art::after { position: absolute; content: ""; inset: 0; background: linear-gradient(90deg, #17151e, transparent 33%) }
+.btn { justify-content: center; gap: .5rem; width: fit-content; max-width: 100%; min-height: 2.65rem; padding: .55rem 1rem; border: 1px solid transparent; border-radius: .68rem; font-size: .89rem; font-weight: 680; text-align: center; transition: background .16s, border-color .16s }
+.btn.primary { background: var(--lab-fill); color: var(--lab-on-fill) }
+.btn.primary:hover { background: color-mix(in srgb,var(--lab-fill) 86%,var(--lab-text)) }
+.hero .btn { background: #cfbaff; color: #25173f }
+.hero .btn:hover { background: #e0d2ff }
+.secondary { border-color: var(--line); background: var(--panel); color: var(--ink) }
+
+.progress-panel, .card-link, .lesson-panel, .lesson-aside, .finish { border: 1px solid var(--line); background: var(--panel); border-radius: var(--mission-radius) }
+.progress-panel { display: flex; align-items: center; gap: .85rem; padding: .92rem 1.1rem; margin: .9rem 0 1.8rem }
+.progress-emblem, .dialog-icon, .finish-icon, .lesson-id { display: grid; place-items: center; border-radius: .75rem; background: var(--tint); color: var(--blue) }
+.progress-emblem { width: 2.55rem; height: 2.55rem; flex: none }
+.progress-emblem .ic { width: 1.2rem; height: 1.2rem }
+.progress-name { flex: 1 }
+.progress-name strong, .progress-name small { display: block }
+.progress-name strong { font-size: .96rem }
+.progress-name small { font-size: .81rem; color: var(--muted) }
+.overall-meter { display: flex; align-items: center; gap: .75rem; width: min(40%,23rem) }
+.bar { height: .38rem; flex: 1 }
+.overall-meter b, .lesson-meta { color: var(--muted); font-size: .82rem; font-weight: 640; font-variant-numeric: tabular-nums; white-space: nowrap }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem }
+.section-head h2 { font-size: clamp(1.55rem,2.4vw,2rem); letter-spacing: -.045em }
+.filterbar { gap: .22rem; flex-wrap: wrap }
+.filterbar button { padding: .36rem .7rem; min-height: 2.25rem; border: 1px solid transparent; border-radius: 2rem; background: transparent; color: var(--muted); font-size: .83rem; font-weight: 650 }
+.filterbar button:hover { color:var(--ink); background:var(--soft) }
+.filterbar button[aria-pressed=true] { border-color:color-mix(in srgb,var(--blue) 32%,var(--line)); background:var(--tint); color:var(--blue) }
+
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.75rem,1.5vw,1.15rem); padding: 0; margin: 0; list-style: none }
+.card-link { display: flex; flex-direction: column; height: 100%; overflow: hidden; transition: border-color .18s, transform .18s }
+.card-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--blue) 64%,var(--line)) }
+.card-art, .aside-art { overflow: hidden; background: #24212e }
+.card-art { aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line) }
+.card-art img, .aside-art img { display:block; width:100%; height:100%; object-fit:cover }
+.card-body { padding: 1rem 1.1rem .7rem }
+.card-kicker { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin-bottom: .55rem }
+.card-id, .overline { color: var(--blue); font-size: .74rem; font-weight: 700; letter-spacing: .025em }
+.card-id { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .5rem; border-radius: .36rem; background: var(--tint) }
+.card-star { display: inline-flex }
+.card-star .ic { width: .82rem; height: .82rem }
+.card-star.earned .ic { color: var(--blue); fill: currentColor }
+.meta { color: var(--muted); font-size: .78rem }
+.card-body h3 { font-size: clamp(1.25rem,2.1vw,1.52rem); font-weight: 680; letter-spacing: -.037em }
+.card-body p { margin-top: .42rem; color: var(--muted); font-size: .92rem; line-height: 1.48 }
+.card-footer { margin-top: auto; padding: .2rem 1.1rem 1.1rem }
+.card-action { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid var(--line); border-radius: .58rem; background: var(--soft); color: var(--blue); font-size: .84rem; font-weight: 680; padding: .4rem .72rem }
+.card-action .ic { width: .8rem; height: .8rem }
+.card-link:is(:hover,:focus-visible) .card-action { background: var(--tint); border-color: var(--blue) }
+.empty { grid-column:1/-1; text-align:center; border:1px dashed var(--line); padding:2rem; border-radius:var(--mission-radius); background:var(--panel) }
+.empty .btn { margin:.85rem auto 0 }
+.footer { justify-content:space-between; flex-wrap:wrap; gap:.45rem 1rem; padding:1.15rem 0 1.4rem; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem }
+.footer>span, .footer button { gap:.45rem }
+.footer button, .back, .text-button { padding:.4rem 0; background:none; color:var(--muted); font-size:.84rem; font-weight:630 }
+.footer button:hover, .back:hover, .text-button:hover { color:var(--blue); text-decoration:underline }
+.back { width:fit-content; gap:.4rem }
+
+.lesson-heading { display:flex; align-items:center; gap:.9rem; margin:1rem 0 1.2rem }
+.lesson-id { flex:none; width:3.6rem; height:3.6rem; border:1px solid var(--line) }
+.lesson-id .ic { width:1.65rem; height:1.65rem }
+.overline { margin-bottom:.3rem }
+.lesson-heading h1 { font-size:clamp(1.75rem,3.5vw,2.55rem); letter-spacing:-.05em }
+.head-tools { margin-left:auto }
+.lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(13rem,26%); gap:1rem; align-items:start }
+.lesson-panel, .lesson-aside, .finish { min-width:0; padding:clamp(1rem,2.4vw,1.8rem) }
+.lesson-aside h2, .lesson-panel h2 { font-size:1.43rem; letter-spacing:-.032em }
+.lesson-aside h2 { font-size:1.14rem }
+.lesson-aside p, .instructions { color:var(--muted); margin:.6rem 0 1rem }
+.aside-art { border-radius:.6rem; aspect-ratio:16 / 9; margin-bottom:1.05rem }
+.lesson-meta { gap:.8rem; margin-bottom:1.22rem; color:var(--blue) }
+.lesson-meta .bar { background:var(--soft) }
+.actions, .chips { gap:.6rem; flex-wrap:wrap }
+.actions { margin-top:1rem }
+.prompt{background:var(--soft);border-radius:.8rem;padding:1rem 1.12rem;margin:.85rem 0;font:600 clamp(1.07rem,2vw,1.35rem)/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.prompt-box .overline{margin:0;color:var(--muted)}.feedback{border-radius:.65rem;padding:.65rem .8rem;color:var(--muted);background:var(--soft);margin-top:.9rem;font-size:.91rem;line-height:1.45;min-height:2.6rem}
+.feedback[data-state=ok]{background:var(--ok-bg);color:var(--ok)}.feedback[data-state=error]{background:var(--bad-bg);color:var(--bad)}
+label{display:block;font-weight:650;margin-bottom:.4rem}.entry{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:.65rem;padding:.7rem .85rem;line-height:1.5;font:500 1.08rem/1.5 ui-monospace,Consolas,monospace}
+textarea.entry{resize:vertical;min-height:5.2rem}.entry[aria-invalid=true]{border-color:var(--bad)}
+details{border:1px solid var(--line);border-radius:.7rem;margin-top:1rem;padding:.65rem .85rem;font-size:.93rem}
+summary{cursor:pointer;color:var(--blue);font-weight:650}details p{margin-top:.6rem;color:var(--muted)}kbd{font:600 .92em/1.3 ui-monospace,Consolas,monospace;padding:.08em .34em;border:1px solid var(--line);border-bottom-width:2px;border-radius:.3em;background:var(--panel);color:var(--ink)}
+.input-zone{background:var(--tint);color:var(--blue);padding:.75rem 1rem;border:1px solid var(--line);border-radius:.75rem;font-size:.92rem;cursor:text}
+.keyboard-shell{overflow:auto;padding:.65rem .15rem .4rem}.keyboard{background:var(--soft);min-width:548px;padding:.45rem;border:1px solid var(--line);border-radius:.73rem}
+.key-row{display:flex;gap:3px;margin-bottom:3px}.key-row:last-child{margin:0}
+.key{flex:var(--units,1) 1 0;min-width:0;white-space:pre-line;text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;min-height:2.65rem;padding:.16rem 0;line-height:1.1;font-size:.73rem;font-weight:650}
+.key.chosen{color:var(--lab-on-fill);background:var(--lab-fill);border-color:var(--lab-fill);box-shadow:0 0 0 1px var(--lab-accent)}.key:hover{border-color:var(--blue)}.key:focus-visible{outline-offset:0}.key-space{font-size:.7rem}
+.enter-spacer{flex:1.25 1 0;min-width:0}.key[data-key=Enter]{position:relative;z-index:1;border-bottom-right-radius:0}.key[data-key=Enter]::after{position:absolute;content:"";right:-1px;top:100%;width:78%;height:calc(2.65rem + 4px);box-sizing:border-box;background:inherit;border:inherit;border-top:none;border-radius:0 0 5px 5px}
+.input-zone{display:flex;align-items:center;gap:.5rem}.palette{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.7rem 0;font-size:.85rem;color:var(--muted)}.palette button{border:1px solid var(--line);border-radius:.4rem;background:var(--panel);padding:.25rem .55rem;color:var(--ink)}.result-line{color:var(--ok);margin:.7rem 0}.wheel-chips{margin-top:.5rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.status{gap:.45rem;font-size:.88rem;margin-bottom:.75rem}.status .ic{color:var(--blue)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:2.4rem;gap:4px;margin:1rem auto;max-width:15rem;background:var(--soft);padding:.55rem;border-radius:.7rem;border:1px solid var(--line)}
+.pad span{display:grid;place-items:center;border:1px solid var(--line);border-bottom-width:3px;border-radius:.35rem;font-size:.83rem;background:var(--panel);font-weight:600}
+.pad span.active{background:var(--tint);color:var(--blue);border-color:var(--blue)}.tall{grid-row:span 2}.wide{grid-column:span 2}
+.step-list{display:grid;gap:.65rem;margin:.9rem 0 0;padding:0;list-style:none}.step-list li{display:flex;align-items:center;gap:.6rem;font-size:.91rem}.step-list .ic{color:var(--muted)}.step-list .done,.step-list .done .ic{color:var(--ok)}
+.mouse-block{margin-top:1.2rem}.mouse-block h3{font-size:1.05rem}.mouse-block p{font-size:.93rem;color:var(--muted);margin:.32rem 0 .6rem}
+.arena{position:relative;height:10.5rem;background-color:var(--tint);background-image:radial-gradient(color-mix(in srgb,var(--lab-accent) 32%,transparent) 1px,transparent 1px);background-size:13px 13px;border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.target{position:absolute;left:calc((100% - 3rem)*var(--x,.4));top:calc((100% - 3rem)*var(--y,.45));width:3rem;height:3rem;background:var(--lab-fill);color:var(--lab-on-fill);border:5px solid var(--lab-accent);border-radius:100%;display:grid;place-items:center;box-shadow:0 2px 8px #11101e40}
+.target:disabled{background:var(--lab-ok);color:var(--lab-bg);border-color:var(--ok-bg)}.scrollbox{height:6.8rem;overflow-y:scroll;overscroll-behavior:contain;border:1px solid var(--line);border-radius:.7rem;background:var(--soft);scrollbar-color:var(--blue) var(--soft);scrollbar-width:auto}
+.scrollbox div{display:flex;align-items:center;gap:.65rem;padding:.65rem 1rem;color:var(--muted);border-bottom:1px dashed var(--line)}
+.chip{font-size:.8rem;border-radius:2rem;background:var(--soft);padding:.15rem .6rem;color:var(--muted)}.chip.done{color:var(--ok);background:var(--ok-bg)}.finish{text-align:center;padding:2.5rem 1.2rem;max-width:48rem;margin:1.5rem auto}
+.finish-icon{margin:0 auto 1rem;width:4.5rem;height:4.5rem;border-radius:1.25rem}.finish-icon .ic{width:2.55rem;height:2.55rem;fill:#ffca4a}.finish h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.05em}.finish p{color:var(--muted);margin:.8rem auto;max-width:35rem}.finish .actions{justify-content:center}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:1.15rem;padding:1.6rem;width:min(26rem,90vw);box-shadow:0 18px 60px #11182733}dialog::backdrop{background:#0d0b18a8}
+dialog p{color:var(--muted);margin:.7rem 0 1rem}.dialog-icon{width:2.8rem;height:2.8rem;margin-bottom:1rem}.danger{color:var(--lab-bg);background:var(--lab-danger)}
+
+[hidden] { display:none!important }
+@media (max-width: 860px) {
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 730px) {
+  .wrap { width:calc(100% - 2rem) }
+  .lesson-layout { grid-template-columns:minmax(0,1fr) }
+  .lesson-aside .aside-art { float:right; width:min(30%,11.2rem); margin:0 0 .4rem 1rem }
+  .lesson-aside { display:flow-root }
+  .topinner { gap:.85rem }
+  .mini-track { display:none }
+}
+@media (max-width: 580px) {
+  html { scroll-padding-top:6.2rem }
+  .wrap { width:calc(100% - 1.5rem) }
+  .topinner { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 .7rem; padding-top:.35rem }
+  .mainnav { grid-column:1/-1; grid-row:2; margin:.16rem 0 .28rem }
+  .mainnav a { min-height:2.1rem }
+  .topright { grid-column:2; grid-row:1 }
+  .hero { display:flex; flex-direction:column; align-items:stretch }
+  .hero-copy { padding:1.35rem 1.2rem .4rem }
+  .hero h1 { max-width:18ch; font-size:2.1rem }
+  .hero-art { aspect-ratio:16 / 9 }
+  .hero-art::after { background:linear-gradient(180deg,#17151e,transparent 15%) }
+  .progress-panel { padding:.75rem; margin-bottom:1.3rem; gap:.55rem }
+  .overall-meter { width:24%; gap:.35rem }
+  .section-head { align-items:start; flex-direction:column; gap:.5rem }
+  .cards { grid-template-columns:minmax(0,1fr) }
+  .card-link { display:grid; grid-template-columns:clamp(6.6rem,30%,10rem) minmax(0,1fr); grid-template-areas:"art body" "art action" }
+  .card-art { grid-area:art; position:relative; aspect-ratio:auto; border:0 }
+  .card-art img { position:absolute; inset:0 }
+  .card-body { grid-area:body; padding:.75rem .8rem .35rem }
+  .card-footer { grid-area:action; padding:0 .8rem .65rem }
+  .card-kicker { gap:.3rem; margin-bottom:.34rem }
+  .card-body h3 { font-size:1.17rem }
+  .card-body p { font-size:.85rem }
+  .card-action { padding:.3rem .55rem }
+  .lesson-heading { flex-wrap:wrap; gap:.65rem }
+  .lesson-id { width:2.8rem; height:2.8rem }
+  .head-tools { margin-left:0 }
+  .head-tools .btn { font-size:.81rem; min-height:2.1rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto!important; transition:none!important; animation:none!important }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <div class="topinner wrap">
+      <a class="brand" href="#accueil" aria-label="Clavier et souris, accueil de l’application">
+        <span class="brand-mark" aria-hidden="true" data-icon="keyboard"></span>
+        <span>Clavier et souris</span>
+      </a>
+      <nav class="mainnav" aria-label="Navigation principale">
+        <a href="#accueil" id="nav-home"><span data-icon="home"></span>Accueil</a>
+        <a href="#missions" id="nav-missions"><span data-icon="grid"></span>Mes missions</a>
+      </nav>
+      <div class="topright">
+        <div class="header-progress" id="head-score"><span data-icon="star"></span><b id="head-count">0 / 5</b><span class="mini-track"><i id="head-fill"></i></span></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer class="wrap footer"><span><span data-icon="harddrive"></span><span id="storage-note">Progression enregistrée sur cet appareil</span></span><button id="reset"><span data-icon="reset"></span>Réinitialiser la progression</button></footer>
+  <dialog id="confirm" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+    <div class="dialog-icon"><span data-icon="reset"></span></div><h2 id="dialog-title">Réinitialiser la progression ?</h2>
+    <p id="dialog-copy"></p>
+    <div class="actions">
+      <button type="button" class="btn secondary" id="dialog-cancel" autofocus>Annuler</button>
+      <button type="button" class="btn danger" id="dialog-yes">Réinitialiser</button>
+    </div>
+  </dialog>
+  <noscript><p>Active JavaScript dans ton navigateur pour lancer les missions.</p></noscript>
+  <script>
+  'use strict';
+// Les données pédagogiques sont indépendantes du rendu et de la sauvegarde.
+const MISSIONS = [
+  { id:1, image:"./missions/clavier.webp", name:"Le clavier", icon:"keyboard", count:"10 défis", blurb:"Repère les touches et découvre les secrets du clavier AZERTY.", tip:"Sur le clavier français, les premières lettres sont A, Z, E, R, T, Y. Observe les rangées pour trouver tes repères." },
+  { id:2, image:"./missions/saisie.webp", name:"La saisie", icon:"type", count:"10 défis", blurb:"Recopie des mots et apprivoise les caractères spéciaux.", tip:"Compare ta saisie au modèle, caractère par caractère. Une majuscule, un accent ou un espace peut tout changer." },
+  { id:3, image:"./missions/pave.webp", name:"Le pavé numérique", icon:"numpad", count:"4 défis", blurb:"Compose des nombres avec les touches du pavé numérique.", tip:"Utilise le pavé physique à droite du clavier, intégré ou USB. La touche décimale peut porter un point : il s’affichera ici sous forme de virgule." },
+  { id:4, image:"./missions/souris.webp", name:"La souris", icon:"mouse", count:"3 gestes", blurb:"Vise une cible, fais un clic droit et entraîne-toi à défiler.", tip:"Pose la main sans serrer la souris. L’index guide le clic gauche et la molette, le majeur peut actionner le clic droit." },
+  { id:5, image:"./missions/expert.webp", name:"Expert", icon:"award", count:"8 défis", blurb:"Combine saisie précise et raccourcis pour décrocher l’étoile Expert.", tip:"Lis chaque modèle en entier avant de commencer. Les cinq textes et les trois raccourcis comptent tous pour l’étoile Expert." }
+];
+function missionImage(mission) {
+  return `<img src="${mission.image}" width="672" height="378" alt="" loading="lazy" decoding="async">`;
+}
+const PATHS = {
+  home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+  star:'<path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>',
+  moon:'<path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2a8.9 8.9 0 1 0 10.9 10.9Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',
+  play:'<path d="m7 4.6 12 7.4-12 7.4z" fill="currentColor" stroke-width="1"/>',
+  book:'<path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/>',
+  stack:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+  harddrive:'<rect x="2" y="10" width="20" height="9" rx="2"/><path d="m3 11 3-6h12l3 6M6 15h1m4 0h1"/>',
+  reset:'<path d="M3 4v6h6M4 9a8 8 0 1 1 1 9"/>',
+  keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/>',
+  type:'<path d="M3 5h13M9.5 5v15M6 20h7m2-9h7m-3.5 0v9m-2.5 0h5"/>',
+  numpad:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8m-8 5h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0h.1M8 18h5"/>',
+  mouse:'<rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 5v4"/>',
+  award:'<path d="M7 3h10v5a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 5 4m9-6h4v2a4 4 0 0 1-5 4m-4 2v6m-5 2h10m-8-2h6"/>',
+  back:'<path d="m14.5 5-7 7 7 7"/>',check:'<path d="m4 12 5 5L20 6"/>',
+  circle:'<circle cx="12" cy="12" r="8"/>',target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  pointer:'<path d="m5 3 14 10-7 1.5L9 21z"/>'
+};
+function icon(name) {
+  return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PATHS[name] || ""}</svg>`;
+}
+// Disposition ISO française classique (PC). « code » décrit la position physique.
+// Les noms des codes suivent la convention internationale de KeyboardEvent.
+const KEY_ROWS = [
+  [["Backquote","²"],["Digit1","1\n&"],["Digit2","2\né ~"],["Digit3",'3\n" #'],["Digit4","4\n' {"],["Digit5","5\n( ["],["Digit6","6\n- |"],["Digit7","7\nè "+'`'],["Digit8","8\n_ \\"],["Digit9","9\nç ^"],["Digit0","0\nà @"],["Minus","°\n) ]"],["Equal","+ \n= }"],["Backspace","Retour ⌫",2]],
+  [["Tab","Tab",1.45],["KeyQ","A"],["KeyW","Z"],["KeyE","E"],["KeyR","R"],["KeyT","T"],["KeyY","Y"],["KeyU","U"],["KeyI","I"],["KeyO","O"],["KeyP","P"],["BracketLeft","¨\n^"],["BracketRight","£\n$ ¤"],["Enter","Entrée ↵",1.55]],
+  [["CapsLock","Verr. Maj",1.7],["KeyA","Q"],["KeyS","S"],["KeyD","D"],["KeyF","F"],["KeyG","G"],["KeyH","H"],["KeyJ","J"],["KeyK","K"],["KeyL","L"],["Semicolon","M"],["Quote","%\nù"],["Backslash","µ\n*"]],
+  [["ShiftLeft","⇧ Maj",1.3],["IntlBackslash",">\n<"],["KeyZ","W"],["KeyX","X"],["KeyC","C"],["KeyV","V"],["KeyB","B"],["KeyN","N"],["KeyM","?\n,"],["Comma",".\n;"],["Period","/\n:"],["Slash","§\n!"],["ShiftRight","Maj ⇧",2.4]],
+  [["ControlLeft","Ctrl",1.4],["MetaLeft","Système",1.2],["AltLeft","Alt",1.3],["Space","Espace",6.4],["AltRight","Alt Gr",1.3],["ContextMenu","Menu",1.2],["ControlRight","Ctrl",1.4]]
+];
+const LETTERS = KEY_ROWS.flat().filter(([,label])=>/^[A-Z]$/.test(label)).map(([code,label])=>({id:code, name:label, group:"lettre", hint:`Cherche ${label} dans la ${KEY_ROWS[1].some(k=>k[0]===code)?"première":KEY_ROWS[2].some(k=>k[0]===code)?"deuxième":"troisième"} rangée de lettres.`}));
+const DIGITS = KEY_ROWS[0].slice(1,11).map(([code,label])=>({id:code,name:label[0],group:"chiffre",hint:`Cherche ${label[0]} au-dessus des lettres. Pour écrire ce chiffre sur un AZERTY classique, maintiens Maj et appuie sur cette touche.`}));
+const SPECIAL = [
+  ["Enter","Entrée","Elle sert à valider ou à passer à la ligne."],["Backspace","Retour arrière","En haut à droite, elle efface le caractère à gauche du curseur."],
+  ["Space","Espace","C’est la longue barre qui sépare les mots."],["ShiftLeft","Maj","L’une des deux touches Maj permet d’écrire une majuscule quand on la maintient."],
+  ["AltRight","Alt Gr","Elle est à droite de la barre d’espace et permet d’écrire @ ou des crochets."],["CapsLock","Verr. Maj","À gauche de Q, elle verrouille les majuscules."],
+  ["ControlLeft","Ctrl","En bas du clavier, elle sert à réaliser des raccourcis."]
+].map(([id,name,hint])=>({id,name,hint,group:"touche spéciale"}));
+const KEYS = [...LETTERS,...DIGITS,...SPECIAL];
+const COPY = [
+  ["mot","clavier","Un mot","Toutes les lettres sont minuscules."],
+  ["accent","Une forêt en été","Les accents","La touche é se trouve sur la rangée du haut. Pour ê, appuie sur ^ puis sur e."],
+  ["expression","Bonjour la classe !","Une expression","Ajoute un espace entre chaque mot, puis un espace avant le point d’exclamation."],
+  ["mail","lea.martin@college.fr","Une adresse mail","Pour @, maintiens Alt Gr et appuie sur la touche à / 0. Pour le point, utilise Maj et la touche point-virgule."],
+  ["calcul","(12 + 8) = 20","Une formule","( se trouve sur la touche 5, et ) à droite de 0. Pour +, maintiens Maj et appuie sur =."],
+  ["crochets","notes[2]","Les crochets","Pour [, utilise Alt Gr + ( (touche 5). Pour ], utilise Alt Gr + )."],
+  ["accolades","{bleu, vert}","Les accolades","Pour {, utilise Alt Gr + apostrophe (touche 4). Pour }, utilise Alt Gr + =."],
+  ["chemin","C:\\Cours\\5e","Un chemin de fichier","Pour la barre oblique inverse \\, utilise Alt Gr + _ (touche 8). Garde les deux C en majuscule."],
+  ["dossier","Images/Sortie_5e","Un dossier","Pour /, utilise Maj + : et pour le tiret bas _, appuie sur la touche 8 sans Maj."],
+  ["horaire","Rendez-vous à 14 h 30.","Un horaire","Le tiret - se trouve sur la touche 6. Respecte les espaces autour de h et termine par un point."]
+];
+const EXPERT = [
+  ["expo","À 14 h 30, Léa prépare l’exposé : « Mon collège ».","Une annonce","Respecte l’apostrophe courbe, les guillemets et les espaces. La palette permet d’insérer les signes typographiques."],
+  ["budget","Budget prévu : (3 × 12,50 €) + 5 € = 42,50 €.","Un budget","Les décimales utilisent la virgule. Le signe de multiplication est ×. Pour €, utilise Alt Gr + E."],
+  ["contact","Écris à noemie.dupont@college.fr (objet : Défi n° 5).","Un message","Pour @, utilise Alt Gr + à. Pour °, utilise Maj + ). Attention au É initial et aux espaces."],
+  ["projet","Projet[5e] = {clavier, souris, écran} ; prêt !","Un projet","Utilise Alt Gr avec 5 et ) pour les crochets, avec 4 et = pour les accolades. Vérifie l’accent de prêt."],
+  ["fichier","Le fichier « C:\\Élèves\\5e\\Séance_2.txt » pèse 1,5 Mo.","Un fichier","Pour \\, utilise Alt Gr + _ (touche 8). Vérifie les accents, les guillemets et le point final."]
+];
+const NUMBERS = { entier:["207","431","1806","920","3058","7042","519","6304"], decimal:["12,45","6,08","45,72","103,5","2,36","84,09","321,7","0,54"] };
+const SHORTCUTS = {
+  a:["Tout sélectionner","Sélectionne toute la phrase de ton brouillon.","Je prépare mon exposé."],
+  c:["Copier","Copie le mot déjà sélectionné dans le presse-papiers de l’exercice.","clavier"],
+  v:["Coller","Colle le mot « souris », déjà placé dans le presse-papiers de l’exercice.","Mon matériel : "],
+  z:["Annuler","Annule l’ajout du point d’exclamation dans le brouillon.","Bonjour !"],
+  s:["Enregistrer","Enregistre le contenu du brouillon dans l’exercice.","Mon travail est prêt."]
+};
+const $ = (selector, root=document) => root.querySelector(selector);
+const text = (value) => String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const PREFIX = "declic.atelier.v1.";
+const main = $("#main");
+const storageMemory = new Map();
+let storageAvailable = true;
+let active = null;
+let lessonEvents = new AbortController();
+let lessonNumber = 0;
+let filter = "Toutes";
+let confirmAction = null;
+function shuffle(list) {
+  const copy = [...list];
+  for (let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function sample(list,count) { return shuffle(list).slice(0,count); }
+function remember(key,value) {
+  storageMemory.set(key,value);
+  if (!storageAvailable) return;
+  try {
+    if (value===null) localStorage.removeItem(PREFIX+key);
+    else localStorage.setItem(PREFIX+key,JSON.stringify(value));
+  } catch { storageFailed(); }
+}
+function recall(key) {
+  if (storageAvailable) {
+    try {
+      const raw=localStorage.getItem(PREFIX+key);
+      try {
+        const value=raw===null?null:JSON.parse(raw);
+        storageMemory.set(key,value);
+        return value;
+      } catch { return null; } // Une entrée abîmée ne bloque pas les autres missions.
+    } catch { storageFailed(); }
+  }
+  return storageMemory.get(key)??null;
+}
+function storageFailed() {
+  storageAvailable=false;
+  $("#storage-note").textContent="Stockage indisponible : ta progression est gardée pour cette session.";
+}
+const pools = {
+  1:KEYS.map(item=>item.id),2:COPY.map(row=>row[0]),3:Object.values(NUMBERS).flat(),
+  4:["left","right","wheel"],5:[...EXPERT.map(row=>row[0]),...Object.keys(SHORTCUTS)]
+};
+const totals = [0,10,10,4,3,8];
+function newDeck(id) {
+  if (id===1) return shuffle([...sample(LETTERS,4),...sample(DIGITS,2),...sample(SPECIAL,4)]).map(item=>item.id);
+  if (id===3) return shuffle([...sample(NUMBERS.entier,2),...sample(NUMBERS.decimal,2)]);
+  if (id===5) return [...shuffle(EXPERT.map(row=>row[0])),...sample(Object.keys(SHORTCUTS),3)];
+  return shuffle(pools[id]);
+}
+function validDeck(id,deck) {
+  if (!Array.isArray(deck) || deck.length!==totals[id] || new Set(deck).size!==deck.length || !deck.every(v=>pools[id].includes(v))) return false;
+  if (id===3) return deck.filter(n=>n.includes(",")).length===2;
+  if (id===5) return deck.filter(k=>k in SHORTCUTS).length===3;
+  if (id===1) return [LETTERS,DIGITS,SPECIAL].every((group,i)=>deck.filter(k=>group.some(q=>q.id===k)).length===[4,2,4][i]);
+  return true;
+}
+function emptyState(earned=false) {
+  return {run:"",deck:[],done:[],earned,clicks:0,right:false,up:false,down:false};
+}
+function loadMission(id) {
+  const raw=recall("mission."+id);
+  const safe=emptyState(raw?.earned===true);
+  if (!raw || typeof raw.run!=="string" || !validDeck(id,raw.deck)) return safe;
+  safe.run=raw.run; safe.deck=raw.deck;
+  safe.done=[...new Set(Array.isArray(raw.done)?raw.done.filter(k=>safe.deck.includes(k)):[])];
+  if (id===4) {
+    safe.clicks=Number.isInteger(raw.clicks)?Math.min(5,Math.max(0,raw.clicks)):0;
+    for (const k of ["up","down","right"]) safe[k]=raw[k]===true;
+    collectGestures(safe);
+  }
+  safe.earned ||= safe.done.length===totals[id];
+  return safe;
+}
+function collectGestures(state) {
+  state.done=[];
+  if (state.clicks===5) state.done.push("left");
+  if (state.right) state.done.push("right");
+  if (state.up && state.down) state.done.push("wheel");
+}
+function freshState(id,earned) {
+  return {...emptyState(earned),run:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2),deck:newDeck(id)};
+}
+// Une clé par mission. Deux onglets sur le même essai réunissent les défis réussis.
+function persist() {
+  const id=lessonNumber, state=active.state, other=loadMission(id);
+  if (other.run!==state.run) { route(); return false; }
+  state.done=[...new Set([...state.done,...other.done])];
+  state.earned ||= other.earned;
+  if (id===4) {
+    state.clicks=Math.max(state.clicks,other.clicks);
+    for (const k of ["up","down","right"]) state[k] ||= other[k];
+    collectGestures(state);
+  }
+  state.earned ||= state.done.length===totals[id];
+  remember("mission."+id,state);
+  updateScore();
+  return true;
+}
+function updateScore() {
+  const n=MISSIONS.filter(m=>loadMission(m.id).earned).length;
+  $("#head-count").textContent=`${n} / 5`;
+  $("#head-fill").style.width=(n*20)+"%";
+  $("#head-score").setAttribute("aria-label",`${n} étoile${n>1?"s":""} sur 5`);
+  $("#head-score").title=`${n} / 5 étoiles`;
+  return n;
+}
+function ask(title,copy,button,action) {
+  confirmAction=action;
+  $("#dialog-title").textContent=title; $("#dialog-copy").textContent=copy; $("#dialog-yes").textContent=button;
+  $("#confirm").returnValue="cancel"; $("#confirm").showModal();
+}
+function listen(el,event,fn,options={}) {
+  el.addEventListener(event,fn,{...options,signal:lessonEvents.signal});
+}
+function clearEvents() {
+  lessonEvents.abort();
+  lessonEvents=new AbortController();
+}
+function feedback(message,state="") {
+  const box=$("#feedback");
+  if (!box) return;
+  if (message!==box.textContent) box.textContent=message;
+  box.dataset.state=state;
+}
+function nextMission() {
+  const started=MISSIONS.find(m=>{const s=loadMission(m.id);return s.run && s.done.length<totals[m.id] && !s.earned;});
+  return started || MISSIONS.find(m=>!loadMission(m.id).earned) || MISSIONS[0];
+}
+function renderCards() {
+  const grid=$("#cards");
+  const picked=MISSIONS.filter(m=>filter==="Toutes" || (filter==="Réussies")===loadMission(m.id).earned);
+  grid.innerHTML=picked.map(m=>{
+    const s=loadMission(m.id);
+    const label=s.earned?"Rejouer":s.run?"Continuer":"Commencer";
+    return `<li value="${m.id}"><a class="card-link tone-${m.id}" href="#mission-${m.id}" aria-label="${text(label+" la mission "+m.id+" — "+m.name+(s.earned?", étoile obtenue":""))}">
+      <div class="card-art" aria-hidden="true">${missionImage(m)}</div>
+      <div class="card-body">
+        <div class="card-kicker"><span class="card-id"><span class="card-star${s.earned?" earned":""}" aria-hidden="true">${icon("star")}</span>Mission 0${m.id}</span><span class="meta">${m.count}</span></div>
+        <h3>${m.name}</h3><p>${m.blurb}</p>
+      </div>
+      <div class="card-footer"><span class="card-action">${icon("play")}${label}</span></div></a></li>`;
+  }).join("") || `<li class="empty">${filter==="Réussies"?"Ta première étoile t’attend. Choisis une mission pour commencer.":"Tu as réussi les cinq missions !"}<button class="btn secondary" data-filter="Toutes">Voir toutes les missions</button></li>`;
+  $("#filter-note").textContent=`${picked.length} mission${picked.length>1?"s":""} affichée${picked.length>1?"s":""}.`;
+}
+function home(scroll,moveFocus) {
+  active=null;lessonNumber=0;
+  const n=updateScore(), m=nextMission();
+  const started=MISSIONS.some(m=>loadMission(m.id).run);
+  main.innerHTML=`<section class="hero" id="accueil" aria-labelledby="welcome"><div class="hero-copy">
+    <h1 id="welcome">Progresse en cinq missions</h1>
+    <p>Repère les touches, entraîne-toi à saisir du texte et prends la souris en main.</p>
+    <a class="btn" href="#mission-${m.id}">${icon("play")}${n===5?"Rejouer le parcours":started?"Continuer le parcours":"Commencer le parcours"}</a></div>
+    <div class="hero-art" aria-hidden="true"><img src="./apercu.webp" alt="" width="720" height="405" decoding="async"></div></section>
+    <section class="progress-panel" aria-label="Progression globale"><div class="progress-emblem">${icon("star")}</div>
+    <div class="progress-name"><strong>Ta progression</strong><small>${n} mission${n>1?"s":""} réussie${n>1?"s":""} sur 5</small></div>
+    <div class="overall-meter"><div class="bar" role="progressbar" aria-label="Missions réussies" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}"><i style="width:${n*20}%"></i></div><b>${n*20} %</b></div></section>
+    <section aria-labelledby="missions-title" id="missions"><div class="section-head"><h2 id="missions-title" tabindex="-1">Tes missions</h2>
+    <div class="filterbar" role="group" aria-label="Filtrer les missions">${["Toutes","À faire","Réussies"].map(f=>`<button data-filter="${f}" aria-pressed="${f===filter}">${f}</button>`).join("")}</div></div>
+    <div id="filter-note" class="sr-only" role="status"></div><ol id="cards" class="cards" role="list" aria-label="Liste des missions"></ol></section>`;
+  renderCards();
+  listen(main,"click",e=>{
+    const button=e.target.closest("[data-filter]");
+    if (!button) return;
+    filter=button.dataset.filter;
+    main.querySelectorAll(".filterbar button").forEach(el=>el.setAttribute("aria-pressed",el.dataset.filter===filter));
+    renderCards();
+    if (!button.isConnected) $(".filterbar button").focus();
+  });
+  if (scroll) {$("#missions-title").focus({preventScroll:true});$("#missions").scrollIntoView();}
+  else {if (moveFocus) main.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function enterLesson(id,forceNew=false) {
+  clearEvents();
+  lessonNumber=id;
+  let state=loadMission(id);
+  if (forceNew || !state.run || state.done.length===totals[id]) {
+    state=freshState(id,state.earned);
+    remember("mission."+id,state);
+  }
+  let order=shuffle(state.deck.filter(task=>!state.done.includes(task)));
+  if (id===5) order=[...order.filter(k=>!(k in SHORTCUTS)),...order.filter(k=>k in SHORTCUTS)];
+  active={state,order,current:null,answered:false};
+  const m=MISSIONS[id-1];
+  main.innerHTML=`<a class="back" href="#missions">${icon("back")}Toutes les missions</a>
+    <div class="lesson-heading tone-${id}"><div class="lesson-id">${icon(m.icon)}</div><div><div class="overline">Mission 0${id} / 05</div><h1 id="lesson-title">${m.name}</h1></div>
+    <div class="head-tools"><button class="btn secondary" id="retry">${icon("reset")}Recommencer</button></div></div>
+    <div class="lesson-layout"><section class="lesson-panel" aria-labelledby="task-title"><div class="lesson-meta"><span id="step-label"></span><div class="bar" id="step-meter" role="progressbar" aria-label="Défis réussis" aria-valuemin="0" aria-valuemax="${totals[id]}"><i></i></div></div><div id="exercise"></div></section>
+    <aside class="lesson-aside tone-${id}"><div class="aside-art" aria-hidden="true">${missionImage(m)}</div><h2>Le coup de pouce</h2><p>${m.tip}</p><div id="aside-extra"></div></aside></div>`;
+  window.scrollTo(0,0);
+  showTask();
+}
+function stepMeter() {
+  const count=active.state.done.length,id=lessonNumber;
+  $("#step-label").textContent=id===4?`${count} / 3 gestes réussis`:`Défi ${Math.min(count+(active.answered?0:1),totals[id])} sur ${totals[id]}`;
+  $("#step-meter").setAttribute("aria-valuenow",count);
+  $("#step-meter i").style.width=(count*100/totals[id])+"%";
+}
+// Les écouteurs du défi précédent sont libérés avant la construction du suivant.
+function showTask() {
+  clearEvents();
+  listen($("#retry"),"click",()=>ask("Recommencer cette mission ?","Les défis de cette mission repartiront de zéro. Les étoiles déjà gagnées sont conservées.","Recommencer",()=>enterLesson(lessonNumber,true)));
+  active.answered=false;
+  active.current=active.order.find(k=>!active.state.done.includes(k));
+  if (active.current===undefined) {finish();return;}
+  stepMeter();
+  switch (lessonNumber) {
+    case 1: keyboardExercise();break;
+    case 2: typingExercise(COPY);break;
+    case 3: numberExercise();break;
+    case 4: mouseExercise();break;
+    case 5: if (active.current in SHORTCUTS) shortcutExercise(); else typingExercise(EXPERT);break;
+  }
+}
+function acceptTask(message) {
+  if (active.answered) return;
+  active.answered=true;
+  active.state.done.push(active.current);
+  if (!persist()) return;
+  if (active.state.done.length===totals[lessonNumber]) {finish();return;}
+  stepMeter();feedback(message,"ok");
+  const next=$("#next");
+  next.hidden=false;next.focus({preventScroll:true});
+}
+function controls(label="Vérifier") {
+  return `<div id="feedback" class="feedback" role="status" aria-live="polite">À toi de jouer.</div><div class="actions">${label?`<button class="btn primary" id="verify">${label}</button>`:""}<button id="next" class="btn primary" hidden>Défi suivant</button></div>`;
+}
+function bindNext() { listen($("#next"),"click",showTask); }
+function finish() {
+  clearEvents();updateScore();
+  const id=lessonNumber,m=MISSIONS[id-1],all=MISSIONS.every(x=>loadMission(x.id).earned);
+  const next=nextMission();
+  main.innerHTML=`<a class="back" href="#missions">${icon("back")}Toutes les missions</a><section class="finish"><div class="finish-icon">${icon("star")}</div>
+    <div class="overline">Mission 0${id} · ${m.name}</div><h1 tabindex="-1">Étoile ${id===5?"Expert ":""}décrochée !</h1>
+    <p>${["","Tu sais retrouver les lettres, les chiffres et les touches spéciales du clavier.","Tu as recopié les dix modèles en respectant chaque caractère.","Tu as saisi deux entiers et deux décimaux sur le pavé numérique.","Tu as réussi les cinq clics, le clic droit et les deux sens de défilement.","Tu as réussi les cinq textes et les trois raccourcis de cette mission."][id]}${all?" Bravo, tu as réuni les cinq étoiles du parcours !":""}</p>
+    <div class="actions">${all?'<a class="btn primary" href="#missions">Voir mes missions</a>':`<a class="btn primary" href="#mission-${next.id}">${icon("play")}Continuer avec « ${next.name} »</a>`}<button class="btn secondary" id="replay">${icon("reset")}Rejouer la mission</button></div></section>`;
+  listen($("#replay"),"click",()=>enterLesson(id,true));
+  $("h1",main).focus({preventScroll:true});window.scrollTo(0,0);
+}
+function route(moveFocus=true) {
+  clearEvents();
+  const match=/^#mission-([1-5])$/.exec(location.hash);
+  const missions=location.hash==="#missions";
+  for (const [selector,current] of [["#nav-home",!match&&!missions],["#nav-missions",!!match||missions]]) {
+    if (current) $(selector).setAttribute("aria-current","page");
+    else $(selector).removeAttribute("aria-current");
+  }
+  updateScore();
+  if (match) enterLesson(Number(match[1])); else home(missions,moveFocus);
+  document.title=(match ? MISSIONS[Number(match[1])-1].name+" · " : "")+"Clavier et souris · Cours de Techno";
+}
+
+// Mission 1 : le clavier virtuel sert aussi de clavier navigable aux flèches.
+function keyboardExercise() {
+  const task=KEYS.find(k=>k.id===active.current);
+  const aliases={ShiftLeft:"ShiftRight",ControlLeft:"ControlRight"};
+  const matches=code=>code===task.id || code===aliases[task.id];
+  const makeKey=([code,legend,units=1])=>{
+    const name=KEYS.find(k=>k.id===code)?.name || legend.replaceAll("\n"," ");
+    return `<button tabindex="-1" class="key ${matches(code)?"chosen":""}" data-key="${code}" style="--units:${units}" aria-label="${text(name+(matches(code)?" — touche recherchée":""))}">${text(legend)}</button>`;
+  };
+  $("#exercise").innerHTML=`<h2 id="task-title">Trouve la touche « ${text(task.name)} ».</h2>
+    <p class="instructions">Appuie sur la touche de ton clavier ou clique sur la touche correspondante dans le schéma.</p>
+    <div class="input-zone" id="key-capture" role="group" tabindex="0" aria-label="Répondre au clavier physique, Tab pour quitter">${icon("keyboard")} Zone de réponse au clavier</div>
+    <div class="keyboard-shell"><div class="keyboard" role="group" aria-label="Clavier AZERTY français. Utilise les flèches pour te déplacer, puis Entrée pour choisir.">${KEY_ROWS.map((r,i)=>`<div class="key-row">${r.map(makeKey).join("")}${i===2?'<span class="enter-spacer" aria-hidden="true"></span>':""}</div>`).join("")}</div></div>
+    ${controls("")}<details><summary>Afficher un indice</summary><p>${text(task.hint)}</p></details>`;
+  const zone=$("#key-capture"), board=$(".keyboard"), buttons=[...board.querySelectorAll("button")];
+  buttons[0].tabIndex=0;
+  function answer(correct) {
+    if (active.answered) return;
+    if (correct) acceptTask(`Bien repéré ! ${task.group==="touche spéciale"?task.hint:"Tu as trouvé la touche "+task.name+"."}`);
+    else feedback(`Essaie encore. Repère la touche « ${task.name} » mise en évidence sur le schéma.`,"error");
+  }
+  listen(zone,"keydown",event=>{
+    if (event.key==="Tab" || event.key==="Escape" || event.key==="Meta" || event.metaKey || event.isComposing) return;
+    if (["Shift","Control","Alt","AltGraph"].includes(event.key) && !matches(event.code)) return;
+    // Les raccourcis du navigateur restent disponibles hors de la zone.
+    if ((event.ctrlKey || event.altKey) && !["Control","Alt","AltGraph"].includes(event.key)) return;
+    event.preventDefault();if (event.repeat) return;
+    let correct=matches(event.code);
+    if (task.group==="lettre") correct=event.key.toLocaleUpperCase("fr")===task.name;
+    if (task.group==="chiffre") correct=event.code===task.id && event.location!==3;
+    if (task.id==="Enter" && event.code==="NumpadEnter") correct=true;
+    answer(correct);
+  });
+  listen(board,"click",e=>{const button=e.target.closest("[data-key]");if(button) answer(matches(button.dataset.key));});
+  listen(board,"keydown",e=>{
+    const key=e.target.closest("[data-key]");
+    if (!key || !["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    const row=key.parentElement, keys=[...row.querySelectorAll("button")];
+    let dest;
+    if (e.key==="Home") dest=keys[0];
+    else if (e.key==="End") dest=keys.at(-1);
+    else if (e.key==="ArrowLeft" || e.key==="ArrowRight") dest=keys[(keys.indexOf(key)+(e.key==="ArrowLeft"?-1:1)+keys.length)%keys.length];
+    else {
+      const other=e.key==="ArrowUp"?row.previousElementSibling:row.nextElementSibling;
+      const otherKeys=other?[...other.querySelectorAll("button")]:keys;
+      dest=otherKeys[Math.min(keys.indexOf(key),otherKeys.length-1)];
+    }
+    buttons.forEach(b=>b.tabIndex=b===dest?0:-1);dest.focus();
+  });
+  bindNext();zone.focus({preventScroll:true});
+}
+// Missions 2 et 5 : aucune transformation (trim, casse, normalisation) avant comparaison.
+function charName(c) {
+  if (c===" ") return "un espace";
+  if (c==="\n") return "un saut de ligne";
+  return `« ${c} »`;
+}
+function compareEntry(value,model,submitted=false) {
+  if (value===model) return {ok:true,message:"Copie exacte ! Tu as respecté chaque caractère."};
+  const length=Math.min(value.length,model.length);
+  let i=0;while(i<length && value[i]===model[i]) i++;
+  if (i===value.length) return {error:submitted,message:value.length?`Les ${i} premiers caractères sont corrects. Continue avec ${charName(model[i])}.`:`Commence par ${charName(model[0])}.`};
+  if (i===model.length) return {error:true,message:`Le modèle se termine au caractère ${i}. Efface ce qui vient après.`};
+  return {error:true,message:`Au caractère ${i+1}, tu as saisi ${charName(value[i])}. Le modèle attend ${charName(model[i])}.`};
+}
+function typingExercise(bank) {
+  const [,model,title,help]=bank.find(([id])=>id===active.current);
+  const expert=lessonNumber===5;
+  const special=[...new Set([...model].filter(ch=>"ÀÉ«»’×€°".includes(ch)))];
+  $("#exercise").innerHTML=`<div class="overline">${expert?"Expert · Partie 1 sur 2":"Défi de recopie"}</div>
+    <h2 id="task-title">${text(title)}</h2><p class="instructions">Recopie le modèle à l’identique. Observe la casse, les espaces et la ponctuation.</p>
+    <div class="prompt-box"><div class="overline">Modèle à recopier</div><div class="prompt" id="model">${text(model)}</div></div>
+    <label for="entry">Ta saisie</label><input class="entry" id="entry" aria-describedby="model" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Recopie le modèle ici…">
+    ${special.length?`<div class="palette"><span>Insérer un signe</span>${special.map(ch=>`<button type="button" data-char="${text(ch)}" aria-label="Insérer ${text(ch)}">${text(ch)}</button>`).join("")}</div>`:""}
+    ${controls()}<details><summary>Aide pour ce modèle</summary><p>${text(help)}</p><p>Les combinaisons indiquées correspondent au clavier AZERTY français classique sur PC.</p></details>`;
+  const entry=$("#entry");
+  function check(submitted) {
+    if (active.answered) return;
+    const result=compareEntry(entry.value,model,submitted);
+    entry.setAttribute("aria-invalid",result.error?"true":"false");
+    if (result.ok && submitted) {
+      entry.readOnly=true;$("#verify").hidden=true;
+      document.querySelectorAll("[data-char]").forEach(b=>b.disabled=true);
+      acceptTask(result.message);
+    } else if (result.ok) {
+      feedback("La copie est exacte. Appuie sur Entrée ou sur Vérifier pour la valider.","ok");
+    } else feedback(result.message,result.error?"error":"");
+  }
+  listen(entry,"input",e=>{if(!e.isComposing)check(false);});
+  listen(entry,"compositionend",()=>check(false));
+  listen(entry,"keydown",e=>{if(e.key==="Enter" && !e.isComposing){e.preventDefault();check(true);}});
+  listen($("#verify"),"click",()=>check(true));
+  const palette=$(".palette");
+  if (palette) listen(palette,"click",e=>{
+    const ch=e.target.closest("[data-char]")?.dataset.char;
+    if (!ch || active.answered) return;
+    entry.setRangeText(ch,entry.selectionStart,entry.selectionEnd,"end");entry.focus();check(false);
+  });
+  bindNext();entry.focus({preventScroll:true});
+}
+// Mission 3 : l’affichage du pavé est un schéma. Seuls les événements physiques
+// de son emplacement construisent la réponse, la saisie native est en lecture seule.
+function padMap() {
+  const rows=[
+    ["NumLock","Verr. N."],["NumpadDivide","÷"],["NumpadMultiply","×"],["NumpadSubtract","−"],
+    ["Numpad7","7"],["Numpad8","8"],["Numpad9","9"],["NumpadAdd","+","tall"],
+    ["Numpad4","4"],["Numpad5","5"],["Numpad6","6"],
+    ["Numpad1","1"],["Numpad2","2"],["Numpad3","3"],["NumpadEnter","↵","tall"],
+    ["Numpad0","0","wide"],["NumpadDecimal",","]
+  ];
+  return `<div class="pad" aria-hidden="true">${rows.map(([id,label,cls=""])=>`<span class="${cls}" data-pad="${id}">${label}</span>`).join("")}</div>`;
+}
+function numberExercise() {
+  const model=active.current;
+  $("#exercise").innerHTML=`<h2 id="task-title">Saisis ce nombre ${model.includes(",")?"décimal":"entier"}.</h2>
+    <p class="instructions">Utilise uniquement les touches du pavé numérique physique. Si nécessaire, active Verr. Num.</p>
+    <div class="prompt" id="model">${model}</div><label for="number">Ta saisie au pavé</label>
+    <input class="entry" id="number" readonly inputmode="none" aria-describedby="model lock-status" placeholder="Appuie sur une touche du pavé…" autocomplete="off">
+    <div class="actions"><button class="btn secondary" id="clear-number">Effacer la saisie</button></div>
+    ${controls("")}`;
+  $("#aside-extra").innerHTML=`<div class="status" role="status">${icon("lock")}<span id="lock-status"></span></div>${padMap()}`;
+  const input=$("#number"), lock=$("#lock-status");
+  lock.textContent=active.lockMessage || "Verr. Num. : en attente d’une touche du pavé.";
+  let marked=null;
+  function detect(e) {
+    const known=typeof e.getModifierState==="function";
+    const on=known && e.getModifierState("NumLock");
+    const nav=["End","ArrowDown","PageDown","ArrowLeft","Clear","ArrowRight","Home","ArrowUp","PageUp","Insert","Delete"].includes(e.key);
+    // Certains systèmes n’exposent pas le voyant. Ne pas inventer son état.
+    let message="Verr. Num. : état non communiqué.";
+    if (on) message="Verr. Num. : activé.";
+    else if (known && nav && !e.shiftKey) message="Verr. Num. : désactivé (mode navigation).";
+    else if (known && e.code==="NumLock" && active.numLockSupported) message="Verr. Num. : désactivé.";
+    if (on || (known && nav && !e.shiftKey)) active.numLockSupported=true;
+    lock.textContent=active.lockMessage=message;
+    return nav && !on;
+  }
+  function highlight(code) {
+    if (marked) marked.classList.remove("active");
+    marked=$(`[data-pad="${code==="NumpadComma"?"NumpadDecimal":code}"]`);
+    if (marked) marked.classList.add("active");
+  }
+  listen(input,"keydown",e=>{
+    if (e.key==="Tab" || e.key==="Escape" || e.isComposing || active.answered) return;
+    const numpad=e.code.startsWith("Numpad") || e.location===3;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code==="NumLock") {detect(e);return;}
+    if (e.key==="Backspace") {e.preventDefault();input.value=input.value.slice(0,-1);feedback("Dernier caractère effacé.");return;}
+    if (!numpad) {
+      if (e.key.length===1) {e.preventDefault();feedback("Tu as utilisé le clavier principal. Essaie les touches du pavé numérique à droite.","error");}
+      return;
+    }
+    e.preventDefault();
+    if (e.repeat) return;
+    highlight(e.code);
+    if (detect(e)) {feedback("Le pavé envoie une touche de navigation. Active Verr. Num., puis réessaie.","error");return;}
+    let ch="";
+    if (/^\d$/.test(e.key)) ch=e.key;
+    else if ([".",",","Decimal","Separator"].includes(e.key)) ch=",";
+    if (!ch) {feedback("Utilise les chiffres du pavé ou sa touche décimale.");return;}
+    if (input.value.length>=18) {feedback("Efface ta saisie pour essayer à nouveau.","error");return;}
+    input.value+=ch;
+    const result=compareEntry(input.value,model);
+    if (result.ok) {$("#clear-number").disabled=true;acceptTask(`Exact ! Tu as composé ${model} au pavé numérique.`);}
+    else feedback(result.error?result.message+" Utilise Retour arrière pour corriger.":result.message,result.error?"error":"");
+  });
+  listen(input,"keyup",e=>{if(e.code==="NumLock")detect(e);if(marked)marked.classList.remove("active");});
+  listen(input,"blur",()=>{if(marked)marked.classList.remove("active");});
+  listen($("#clear-number"),"click",()=>{input.value="";input.focus();feedback("Tu peux recommencer le nombre.");});
+  listen(input,"paste",e=>{e.preventDefault();feedback("Compose le nombre avec ton pavé numérique.","error");});
+  bindNext();input.focus({preventScroll:true});
+}
+
+// Le clic droit est lié au bouton secondaire, et la molette à un déplacement
+// réel du contenu. Les touches de navigation ne valident pas ces gestes.
+function mouseExercise() {
+  const state=active.state;
+  $("#exercise").innerHTML=`<h2 id="task-title" tabindex="-1">À toi les trois gestes.</h2><p class="instructions">Réalise les trois exercices dans l’ordre de ton choix.</p>
+    <section class="mouse-block"><h3>1. Vise la cible <span class="chip" id="hit-count"></span></h3><p>Fais cinq clics gauches sur le cercle. Il change de place à chaque réussite.</p>
+    <div class="arena"><button class="target" id="target" aria-label="Cible du clic gauche">${icon("target")}</button></div></section>
+    <section class="mouse-block"><h3>2. Utilise le clic droit</h3><p>Appuie avec le bouton droit de la souris sur la zone ci-dessous.</p><button id="right-click" class="btn secondary">${icon("mouse")}Clic droit ici</button></section>
+    <section class="mouse-block"><h3>3. Fais tourner la molette</h3><p>Place le pointeur dans la liste et fais-la défiler dans les deux sens.</p>
+    <div class="scrollbox" id="wheel-box" role="region" aria-label="Zone de défilement à la molette" tabindex="0">${["Clavier","Souris","Écran","Casque","Microphone","Imprimante","Webcam","Enceintes","Clé USB"].map((word,i)=>`<div>${icon(i%2?"mouse":"keyboard")}${word}</div>`).join("")}</div>
+    <div class="chips wheel-chips"><span class="chip" id="up-chip"></span><span class="chip" id="down-chip"></span></div></section>
+    <div class="feedback" role="status" id="feedback">Chaque geste réussi te rapproche de l’étoile.</div>`;
+  $("#aside-extra").innerHTML='<ul class="step-list" id="gesture-list" aria-label="Gestes réussis"></ul>';
+  const target=$("#target"), right=$("#right-click"), box=$("#wheel-box");
+  const positions=shuffle([[.15,.16],[.78,.69],[.26,.77],[.87,.15],[.48,.4],[.55,.82]]);
+  function paint() {
+    $("#hit-count").textContent=`${state.clicks} / 5`;
+    target.disabled=state.clicks===5;
+    const [x,y]=positions[state.clicks];
+    target.style.setProperty("--x",x);target.style.setProperty("--y",y);
+    if (target.disabled) target.innerHTML=icon("check");
+    right.disabled=state.right;
+    if (state.right) right.innerHTML=icon("check")+"Clic droit réussi";
+    for (const [key,label] of [["up","Vers le haut"],["down","Vers le bas"]]) {
+      const chip=$("#"+key+"-chip");chip.textContent=(state[key]?"✓ ":"")+label;chip.classList.toggle("done",state[key]);
+    }
+    $("#gesture-list").innerHTML=[["left","Cinq clics gauches"],["right","Un clic droit"],["wheel","Défilement haut et bas"]].map(([key,title])=>`<li class="${state.done.includes(key)?"done":""}">${icon(state.done.includes(key)?"check":"circle")}${title}</li>`).join("");
+    stepMeter();
+  }
+  function advance(message) {
+    collectGestures(state);
+    if (!persist()) return;
+    if (state.done.length===3) {finish();return;}
+    paint();feedback(message,"ok");
+  }
+  paint();
+  listen(target,"click",e=>{
+    if (e.button!==0 || e.detail===0) {feedback("Pour ce geste, vise le cercle avec ta souris et appuie sur le bouton gauche.");return;}
+    state.clicks++;advance(state.clicks===5?"Bien visé, les cinq clics sont réussis !":`Bien visé ! Cherche le cercle suivant.`);
+  });
+  let secondaryPressed=false;
+  listen(right,"pointerdown",e=>{secondaryPressed=e.button===2;});
+  listen(right,"contextmenu",e=>{
+    e.preventDefault();if(state.right)return;
+    if (!secondaryPressed) {feedback("Essaie avec le bouton droit de la souris.");return;}
+    secondaryPressed=false;state.right=true;advance("Clic droit réussi !");
+  });
+  listen(right,"click",()=>feedback("Tu as fait un clic gauche. Essaie le bouton droit.","error"));
+  // Le départ au milieu permet de commencer par l’une ou l’autre direction.
+  box.scrollTop=Math.floor((box.scrollHeight-box.clientHeight)/2);
+  let intent=null;
+  // Le navigateur peut déjà avoir déplacé la liste lorsqu’il livre l’événement wheel.
+  let previousTop=box.scrollTop;
+  listen(box,"wheel",e=>{
+    if (e.ctrlKey || Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+    intent={dir:Math.sign(e.deltaY),time:performance.now()};
+  },{passive:true});
+  listen(box,"keydown",()=>{intent=null;});
+  listen(box,"pointerdown",()=>{intent=null;});
+  listen(box,"scroll",()=>{
+    const delta=box.scrollTop-previousTop;
+    previousTop=box.scrollTop;
+    if (!intent || performance.now()-intent.time>600) return;
+    if (!delta || Math.sign(delta)!==intent.dir) return;
+    const key=delta>0?"down":"up";intent=null;
+    if (state[key]) return;
+    state[key]=true;advance(key==="down"?"Défilement vers le bas réussi.":"Défilement vers le haut réussi.");
+  },{passive:true});
+  $("#task-title").focus({preventScroll:true});
+}
+// L’éditeur d’entraînement simule ces opérations localement, sans accès au
+// presse-papiers du système et sans ouvrir la boîte d’enregistrement du navigateur.
+function shortcutExercise() {
+  const key=active.current;
+  const [name,instruction,initial]=SHORTCUTS[key];
+  const shortcut=`Ctrl + ${key.toUpperCase()}`;
+  $("#exercise").innerHTML=`<div class="overline">Expert · Partie 2 sur 2</div><h2 id="task-title">${name}</h2><p class="instructions">${instruction}</p>
+    <div class="prompt">${shortcut}</div><label for="shortcut-zone">Brouillon d’entraînement</label>
+    <textarea class="entry" spellcheck="false" id="shortcut-zone" aria-describedby="shortcut-tip"></textarea>
+    <p class="instructions" id="shortcut-tip">Dans le brouillon, maintiens <kbd>Ctrl</kbd> et appuie sur <kbd>${key.toUpperCase()}</kbd>. Sur Mac, utilise <kbd>⌘</kbd>.</p>
+    <div class="result-line" id="sandbox-result" hidden></div>${controls("")}`;
+  const zone=$("#shortcut-zone");zone.value=initial;
+  let clipboard=key==="v"?"souris":"",undo="Bonjour";
+  function prepare() {
+    if (active.answered) return;
+    if (key==="c") zone.select();
+  }
+  // Retrouver la sélection pédagogique si l’élève clique dans le texte.
+  listen(zone,"click",prepare);
+  listen(zone,"beforeinput",e=>e.preventDefault());
+  listen(zone,"keydown",e=>{
+    if (e.isComposing || e.key==="Tab" || e.key==="Escape" || e.repeat) return;
+    const letter=e.key.toLowerCase();
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || !(letter in SHORTCUTS)) return;
+    e.preventDefault();
+    if (active.answered) return;
+    if (letter!==key) {feedback(`Essaie ${shortcut} pour ${name.toLowerCase()}.`,"error");return;}
+    let result="";
+    switch (key) {
+      case "a":zone.select();result="Toute la phrase est sélectionnée.";break;
+      case "c":prepare();clipboard=zone.value.slice(zone.selectionStart,zone.selectionEnd);result=`Presse-papiers de l’exercice : « ${clipboard} ».`;break;
+      case "v":zone.setRangeText(clipboard,zone.selectionStart,zone.selectionEnd,"end");result="Le mot du presse-papiers a été collé.";break;
+      case "z":zone.value=undo;result="Le brouillon est revenu à sa version précédente.";break;
+      case "s":remember("brouillon",zone.value);result="Le brouillon a été enregistré dans l’exercice.";break;
+    }
+    const line=$("#sandbox-result");line.hidden=false;line.textContent=result;
+    zone.readOnly=true;acceptTask(`${shortcut} réussi ! ${result}`);
+  });
+  bindNext();zone.focus({preventScroll:true});
+  if (key==="c") prepare();else zone.setSelectionRange(zone.value.length,zone.value.length);
+}
+function initialize() {
+  $(".skip").addEventListener("click",e=>{e.preventDefault();main.focus();});
+  document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  const dialog=$("#confirm");
+  $("#dialog-cancel").addEventListener("click",()=>dialog.close("cancel"));
+  $("#dialog-yes").addEventListener("click",()=>dialog.close("yes"));
+  dialog.addEventListener("close",()=>{
+    const action=confirmAction;confirmAction=null;
+    if (dialog.returnValue==="yes" && action) action();
+  });
+  $("#reset").addEventListener("click",()=>ask("Réinitialiser la progression ?","Les cinq étoiles et les défis enregistrés sur cet appareil seront effacés. Tu pourras repartir de zéro.","Tout réinitialiser",()=>{
+    for (const m of MISSIONS) remember("mission."+m.id,null);
+    remember("brouillon",null);filter="Toutes";
+    if (location.hash==="#accueil") route();else location.hash="#accueil";
+  }));
+  // Actualise aussi les étoiles si la même page est ouverte dans un autre onglet.
+  window.addEventListener("storage",e=>{
+    if (e.key!==null && !e.key.startsWith(PREFIX+"mission.")) return;
+    updateScore();
+    if (!lessonNumber) {route(false);return;}
+    const s=loadMission(lessonNumber);
+    if (!s.run || s.run!==active.state.run) {location.hash="#accueil";return;}
+    if (e.key===PREFIX+"mission."+lessonNumber && $("#exercise")) {
+      const wasAnswered=active.answered;
+      active.state=s;
+      if(s.done.length===totals[lessonNumber]) finish();
+      else if (!wasAnswered || lessonNumber===4) showTask();
+    }
+  });
+  window.addEventListener("hashchange",()=>route());
+  route(false);
+}
+initialize();
+  </script>
+</body>
+</html>

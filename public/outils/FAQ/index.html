@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Retrouve les solutions aux problèmes de navigation, de connexion et de fichiers rencontrés au collège.">
+  <title>SOS Numérique · Cours de Techno</title>
+  <script src="../atelier-theme.js"></script>
+  <link rel="stylesheet" href="../atelier-theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--lab-text);
+      background: var(--lab-backdrop);
+      background-color: var(--lab-bg);
+      font-family: var(--lab-font);
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--lab-accent); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--lab-focus); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .sr-only, .skip:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip:focus {
+      position: fixed;
+      z-index: 5;
+      inset: .6rem auto auto .6rem;
+      padding: .6rem 1rem;
+      border-radius: .65rem;
+      color: var(--lab-on-fill);
+      background: var(--lab-fill);
+    }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    main {
+      width: min(100% - clamp(1.5rem, 5vw, 5.5rem), 68rem);
+      margin: 0 auto;
+      padding-block: clamp(1rem, 3.2vw, 2.6rem) 2rem;
+    }
+    .standalone-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+    html[data-embedded="true"] .standalone-bar { display: none; }
+    .site-name { display: flex; align-items: center; gap: .55rem; font-size: .88rem; font-weight: 650; color: var(--lab-muted); }
+    .site-name .icon { color: var(--lab-accent); }
+    .clear {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--lab-line);
+      border-radius: .65rem;
+      width: 2.65rem;
+      height: 2.65rem;
+      background: var(--lab-surface);
+    }
+    .clear:hover { border-color: var(--lab-accent); color: var(--lab-accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(40%, 23rem);
+      grid-template-areas: "copy art";
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid var(--lab-line);
+      border-radius: clamp(1rem, 2vw, 1.4rem);
+      background: var(--lab-surface);
+    }
+    .hero-copy { grid-area: copy; min-width: 0; padding: clamp(1.25rem, 3.2vw, 2.65rem); padding-inline-end: clamp(1rem, 5vw, 1cm); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.05rem, 5.2vw, 3.7rem); font-weight: 720; line-height: 1.04; letter-spacing: -.055em; }
+    .intro { margin-top: .6rem; color: var(--lab-muted); text-wrap: pretty; }
+    .hero-media { grid-area: art; position: relative; align-self: stretch; width: 100%; min-width: 0; aspect-ratio: 1.55; }
+    .hero-media img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 59% center; mask-image: linear-gradient(90deg, transparent, #000 21%); }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-top: 1.15rem;
+      padding: .25rem .4rem .25rem .9rem;
+      color: var(--lab-accent);
+      border: 1px solid var(--lab-line);
+      border-radius: .75rem;
+      background: var(--lab-bg);
+    }
+    .search:focus-within { outline: 2px solid var(--lab-focus); outline-offset: 2px; }
+    #search {
+      min-width: 0;
+      min-height: 2.4rem;
+      flex: 1;
+      padding: .2rem 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--lab-text);
+      font-size: 1rem;
+    }
+    #search::placeholder { color: var(--lab-muted); opacity: 1; }
+    #search::-webkit-search-cancel-button { display: none; }
+    .key { padding: .02rem .38rem; margin-right: .18rem; border: 1px solid var(--lab-line); border-radius: .25rem; color: var(--lab-muted); font: .78rem ui-monospace, monospace; }
+    .clear { width: 2.4rem; height: 2.4rem; border: 0; color: var(--lab-muted); background: transparent; }
+    .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: clamp(1.2rem, 2.8vw, 1.8rem) 1.35rem; }
+    .filters button, .reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .46rem;
+      min-height: 2.7rem;
+      padding: .5rem .85rem;
+      border: 1px solid var(--lab-line);
+      border-radius: .7rem;
+      background: var(--lab-surface);
+      font-size: .88rem;
+      line-height: 1.2;
+      font-weight: 630;
+    }
+    .filters .icon { width: 1rem; height: 1rem; }
+    .filters button[aria-pressed="true"], .reset { color: var(--lab-on-fill); background: var(--lab-fill); border-color: var(--lab-fill); }
+    .filters button:hover, .reset:hover { border-color: var(--lab-accent); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; margin-bottom: .75rem; }
+    h2 { font-size: clamp(1.2rem, 2.3vw, 1.57rem); letter-spacing: -.035em; line-height: 1.2; text-wrap: balance; }
+    .result-count { flex: none; color: var(--lab-muted); font-size: .85rem; }
+    .list { display: grid; gap: .6rem; }
+    .question { border: 1px solid var(--lab-line); border-radius: .92rem; background: var(--lab-surface); }
+    .question:hover, .question[open] { border-color: color-mix(in srgb, var(--lab-accent) 57%, var(--lab-line)); }
+    .question summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(.65rem, 1.8vw, 1.12rem);
+      padding: .62rem clamp(.68rem, 1.7vw, 1.2rem) .62rem .68rem;
+      border-radius: inherit;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .question-art { display: block; width: clamp(3.35rem, 7vw, 4.65rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .62rem; background: #17151e; }
+    .question-copy { display: flex; flex-direction: column; gap: .12rem; }
+    .category { font-size: .75rem; font-weight: 650; color: var(--lab-accent); }
+    .question-title { font-weight: 680; font-size: clamp(1rem, 1.6vw, 1.125rem); line-height: 1.32; text-wrap: pretty; }
+    .chevron { color: var(--lab-muted); transition: transform .18s ease; }
+    details[open] .chevron { color: var(--lab-accent); transform: rotate(180deg); }
+    .answer {
+      margin: 0 clamp(.85rem, 2.4vw, 1.9rem);
+      padding: clamp(.9rem, 2vw, 1.35rem) 0;
+      border-top: 1px solid var(--lab-line);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    .answer > * { max-width: 75ch; }
+    .answer > * + * { margin-top: .85rem; }
+    .answer ol { margin-bottom: 0; padding-left: 1.65rem; }
+    .answer ol:first-child { margin-top: 0; }
+    .answer li { padding-left: .25rem; }
+    .answer li + li { margin-top: .55rem; }
+    .answer li::marker { color: var(--lab-accent); font-weight: 700; }
+    .hint { padding: .72rem .95rem; border-inline-start: 3px solid var(--lab-accent); border-radius: .15rem .5rem .5rem .15rem; background: var(--lab-soft); }
+    .empty { text-align: center; padding: 1.8rem 1rem; border: 1px dashed var(--lab-line); border-radius: .9rem; }
+    .empty > .icon { color: var(--lab-accent); }
+    .empty p { margin: .4rem auto 1rem; color: var(--lab-muted); }
+    .foot { display: flex; flex-wrap: wrap; gap: .7rem 2rem; margin-top: 1.5rem; padding-block: 1rem; border-top: 1px solid var(--lab-line); }
+    .foot p { display: flex; align-items: flex-start; gap: .55rem; color: var(--lab-muted); font-size: .86rem; }
+    .foot .icon { width: 1.05rem; height: 1.05rem; margin-top: .12rem; color: var(--lab-accent); }
+    .foot strong { color: var(--lab-text); }
+    @media (max-width: 39rem) {
+      .hero { grid-template-columns: minmax(0, 1fr) 43%; }
+      .hero-copy { padding: 1rem; }
+      .search { margin-top: .85rem; }
+      .key { display: none; }
+    }
+    @media (max-width: 31.5rem) {
+      .hero { grid-template-columns: 1fr; grid-template-areas: "art" "copy"; }
+      .hero-media { aspect-ratio: 16 / 9; }
+      .hero-media img { mask-image: linear-gradient(0deg, transparent, #000 15%); }
+      .hero-copy { padding: .75rem 1.15rem 1.2rem; }
+    }
+    @media (max-width: 27rem) {
+      .filters { display: grid; grid-template-columns: 1fr 1fr; }
+      .filters button { justify-content: flex-start; }
+      h1 { font-size: clamp(1.8rem, 8.3vw, 2.15rem); }
+      .question-art { width: 3rem; }
+      .section-head { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5.5 12a11 11 0 0 1 13 0M9 15.6a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5.8a1.8 1.8 0 0 1 1.8-1.8h5l2.4 2.6h7.4a1.7 1.7 0 0 1 1.7 1.7v9.8a1.8 1.8 0 0 1-1.8 1.8h-15a1.8 1.8 0 0 1-1.8-1.8z"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.7"/><path d="m15.3 15.3 5.3 5.3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21"/></symbol>
+    <symbol id="lamp" viewBox="0 0 24 24"><path d="M8.5 16.7c0-3.3-3-3.9-3-7.4a6.5 6.5 0 0 1 13 0c0 3.5-3 4.1-3 7.4zM9 19.5h6M10.5 22h3"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8L5 21v-3.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.5h6"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#faq">Aller aux questions</a>
+
+  <main id="accueil">
+    <div class="standalone-bar">
+      <span class="site-name"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg>Technologie au collège – Cycle 4</span>
+    </div>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>SOS Numérique</h1>
+        <p class="intro">Cherche un mot ou choisis un thème, puis ouvre la question qui correspond à ton problème.</p>
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+          <label for="search" class="sr-only">Rechercher un problème</label>
+          <input id="search" type="search" placeholder="Rechercher un problème…" autocomplete="off">
+          <kbd class="key" aria-hidden="true">/</kbd>
+          <button class="clear" type="button" aria-label="Effacer la recherche" hidden><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+        </div>
+      </div>
+      <div class="hero-media"><img src="./apercu.webp" alt=""></div>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filtrer les questions par thème">
+      <button type="button" data-filter="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Tous les thèmes</button>
+      <button type="button" data-filter="navigation" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Navigation</button>
+      <button type="button" data-filter="connexion" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#wifi"/></svg>Connexion</button>
+      <button type="button" data-filter="fichiers" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Fichiers</button>
+    </div>
+    <section id="faq" aria-labelledby="questions-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="questions-title">Questions fréquentes</h2>
+        <span class="result-count" role="status" aria-live="polite">4 questions</span>
+      </div>
+      <div class="list">
+        <details class="question" data-theme="navigation" data-keywords="navigateur internet mozilla edge firefox démarrer logiciel navigateur par défaut web">
+          <summary>
+            <img class="question-art" src="./illustrations/navigateur.webp" width="144" height="144" alt="">
+            <span class="question-copy">
+              <span class="category">Navigation</span>
+              <span class="question-title">Quel navigateur utiliser au collège&nbsp;?</span>
+            </span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </summary>
+          <div class="answer">
+            <p>Au collège, utilise uniquement <strong>Mozilla Firefox</strong>. N’utilise jamais Microsoft Edge.</p>
+            <ol>
+              <li>Regarde la <strong>barre des tâches</strong>, en bas de l’écran. Cherche l’icône orange et violette de Firefox.</li>
+              <li>Clique sur <strong>Firefox</strong>. Si son icône est absente, ouvre le menu <strong>Démarrer</strong>, tape <strong>Firefox</strong> et ouvre l’application.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="question" data-theme="navigation" data-keywords="vidéo videos ressource ressources lien film lecture écran noir ne marche pas bloquée bloqué navigateur internet edge ouvrir charger">
+          <summary>
+            <img class="question-art" src="./illustrations/video.webp" width="144" height="144" alt="">
+            <span class="question-copy">
+              <span class="category">Navigation</span>
+              <span class="question-title">Ma vidéo ou ma ressource ne s’ouvre pas</span>
+            </span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </summary>
+          <div class="answer">
+            <p>Le lien s’est peut-être ouvert dans <strong>Microsoft Edge</strong>. Essaie de l’ouvrir dans Firefox.</p>
+            <ol>
+              <li>Dans la fenêtre de la ressource, clique dans la <strong>barre d’adresse</strong> et copie le lien avec <strong>Ctrl + C</strong>.</li>
+              <li>Dans la <strong>barre des tâches</strong>, en bas de l’écran, clique sur <strong>Firefox</strong>. Tu peux aussi le rechercher dans le menu Démarrer.</li>
+              <li>Colle le lien dans la barre d’adresse de Firefox avec <strong>Ctrl + V</strong>, puis appuie sur <strong>Entrée</strong>.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="question" data-theme="connexion" data-keywords="erreur sécurité sécurisé sécurisée connexion réseau panne internet proxy certificat echec firefox détection automatique">
+          <summary>
+            <img class="question-art" src="./illustrations/connexion.webp" width="144" height="144" alt="">
+            <span class="question-copy">
+              <span class="category">Connexion</span>
+              <span class="question-title">Firefox affiche « Échec de la connexion sécurisée »</span>
+            </span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </summary>
+          <div class="answer">
+            <p>Sur le réseau du collège, vérifie que Firefox détecte automatiquement le proxy.</p>
+            <ol>
+              <li>Dans Firefox, ouvre le <strong>menu ☰</strong> en haut à droite, puis <strong>Paramètres</strong>.</li>
+              <li>Ouvre <strong>Vie privée et sécurité</strong>. En bas de la page, ouvre <strong>Paramètres avancés</strong>, puis <strong>Paramètres de proxy</strong> et <strong>Configurer le proxy</strong>.</li>
+              <li>Coche <strong>Détection automatique des paramètres de proxy pour ce réseau</strong>, puis clique sur <strong>OK</strong>.</li>
+              <li>Reviens à la page en erreur et appuie sur <strong>F5</strong> pour la recharger.</li>
+            </ol>
+            <p class="hint">Les menus sont différents sur ton poste&nbsp;? Dans <strong>Paramètres</strong>, ouvre <strong>Général</strong>, puis <strong>Paramètres réseau</strong> et le bouton <strong>Paramètres…</strong> pour retrouver le même réglage. <a href="https://support.mozilla.org/fr/kb/parametres-connexion-firefox" target="_blank" rel="noopener noreferrer">Aide de Mozilla</a></p>
+          </div>
+        </details>
+        <details class="question" data-theme="fichiers" data-keywords="fichier fichiers activités fiches dossier document papier séquences retrouver classe cours explorateur feuille élève travail commun informatique">
+          <summary>
+            <img class="question-art" src="./illustrations/fichiers.webp" width="144" height="144" alt="">
+            <span class="question-copy">
+              <span class="category">Fichiers</span>
+              <span class="question-title">Où trouver ma fiche d’activité&nbsp;?</span>
+            </span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </summary>
+          <div class="answer">
+            <ol>
+              <li>Ouvre l’<strong>Explorateur de fichiers</strong> en cliquant sur le dossier jaune de la barre des tâches.</li>
+              <li>Clique sur <strong>Ce PC</strong>, puis ouvre successivement <strong>commun</strong>, <strong>travail</strong> et <strong>Technologie ME</strong>.</li>
+              <li>Ouvre le dossier de <strong>ta classe</strong>. Choisis la séquence et l’activité indiquées sur ta fiche.</li>
+            </ol>
+            <p class="hint"><strong>Regarde en haut de ta fiche papier.</strong> Tu y trouveras la séquence et l’activité à chercher.</p>
+          </div>
+        </details>
+      </div>
+      <div class="empty" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+        <h3>Aucune question trouvée</h3>
+        <p>Essaie un mot comme « vidéo », « proxy » ou « fiche ».</p>
+        <button type="button" class="reset">Voir toutes les questions</button>
+      </div>
+    </section>
+    <footer class="foot">
+      <p><svg class="icon" aria-hidden="true"><use href="#lamp"/></svg><span>Au collège, utilise <strong>Firefox</strong> pour naviguer sur Internet.</span></p>
+      <p><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>Ton problème persiste ? Parle-en à ton professeur.</span></p>
+    </footer>
+  </main>
+  <script>
+    'use strict';
+    const search = document.querySelector('#search');
+    const cards = [...document.querySelectorAll('.question')];
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const clearButton = document.querySelector('.clear');
+    const ignored = new Set('a au aux ce ces cette comment c d de des du en est et il j je l la le les ma me mes mon n ne ou pas pour que quel quelle s se sur trouver un une'.split(' '));
+    let category = 'all';
+
+    function normalize(text) {
+      return text.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    const index = cards.map(card => normalize(card.textContent + ' ' + card.dataset.keywords));
+
+    function render() {
+      const query = normalize(search.value);
+      const words = query.split(' ').filter(word => word && !ignored.has(word));
+      const terms = words.length || !query ? words : [query];
+      let count = 0;
+      cards.forEach((card, i) => {
+        const inCategory = category === 'all' || card.dataset.theme === category;
+        card.hidden = !inCategory || !terms.every(word => index[i].includes(word));
+        if (card.hidden) card.open = false;
+        else count++;
+      });
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+      const selected = filters.find(button => button.dataset.filter === category);
+      document.querySelector('#questions-title').textContent = query ? 'Résultats de recherche' :
+        category === 'all' ? 'Questions fréquentes' : selected.textContent.trim();
+      document.querySelector('.empty').hidden = count > 0;
+      document.querySelector('.result-count').textContent = count + (count > 1 ? ' questions' : ' question');
+      clearButton.hidden = !search.value;
+      document.querySelector('.key').hidden = Boolean(search.value);
+    }
+
+    function selectCategory(next) {
+      category = next;
+      search.value = '';
+      cards.forEach(card => { card.open = false; });
+      render();
+    }
+
+    filters.forEach(button => button.addEventListener('click', () => selectCategory(button.dataset.filter)));
+    search.addEventListener('input', render);
+    clearButton.addEventListener('click', () => {
+      search.value = '';
+      render();
+      search.focus();
+    });
+    document.querySelector('.reset').addEventListener('click', () => {
+      selectCategory('all');
+      search.focus();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      } else if (event.key === 'Escape' && document.activeElement === search && search.value) {
+        event.preventDefault();
+        search.value = '';
+        render();
+      }
+    });
+    // Reprend aussi une recherche restaurée par le navigateur pendant le chargement.
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101015" />
+    <meta name="description" content="Choisis ta classe pour retrouver tes cours de technologie au collège ou ouvre une application pour t’entraîner." />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="/icones/puce-violette.svg" sizes="any" type="image/svg+xml" />
+    <title>Cours de Techno · Technologie au collège – Cycle 4</title>
+    <script src="/config/sheets.js"></script>
+    <script>
+      try {
+        if (localStorage.getItem('atelier-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f5f4f8'
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/outils/atelier-theme.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
