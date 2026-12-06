@@ -15,4 +15,4 @@ Portail personnel des séquences de Technologie – Cycle 4 (5e, 4e et 3e).
 
 ## Mise à jour des cours
 
-Pour mettre à jour les cours, modifie les trois onglets du classeur Google Sheets : `Sequences`, `Seances` et `Fiches`.
+La mise à jour des cours se fait depuis le classeur Google Sheets : `Sequences`, `Seances` et `Fiches`.
